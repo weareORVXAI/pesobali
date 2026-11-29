@@ -249,20 +249,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="signup__intro">Daily 12pm to 11pm &middot; Happy hour 5pm to 7pm</p>
     <h2 class="signup__title">Your table in Bingin is waiting</h2>
     <p class="signup__note">Walk in, or book ahead. <a class="link-btn" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a></p>
-    <p class="signup__note">Or leave your name and email for news from PESO.</p>
-    <form class="signup__form" id="signupForm" novalidate>
-      <div class="name-row">
-        <input class="field" type="text" name="firstName" id="firstName" placeholder="First name" autocomplete="given-name" required>
-        <input class="field" type="text" name="lastName" id="lastName" placeholder="Last name" autocomplete="family-name" required>
-      </div>
-      <input class="field" type="email" name="email" id="email" placeholder="Email address" autocomplete="email" required>
-      <button class="btn-submit" type="submit" id="submitBtn">Notify Me</button>
-      <p class="form-msg" id="formMsg"></p>
-    </form>
-    <div class="success" id="signupSuccess">
-      <h3>You are on the list.</h3>
-      <p>Thank you. We will email you the moment PESO opens its doors.</p>
-    </div>
   </div>
 </section>
 
@@ -292,7 +278,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var btn = document.getElementById("submitBtn");
   var successEl = document.getElementById("signupSuccess");
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  form.addEventListener("submit", function (e) {
+  if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var firstName = document.getElementById("firstName").value.trim();
     var lastName = document.getElementById("lastName").value.trim();

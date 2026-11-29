@@ -320,11 +320,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <article class="prose">
   <p class="first">PESO began with one idea. A table you never want to leave.</p>
-  <p>It sits in the heart of Bingin, where the days are warm and the evenings run long. The feeling is Mediterranean at heart: generous, unhurried, easy. Good food, good wine, and the people you like most, all in one place.</p>
-  <p>Downstairs, the courtyard opens to the sky. Lunch drifts into dinner, and the wine and cocktails keep pace with the day. Plates arrive to be shared and passed around a table you have well and truly settled into.</p>
-  <p>Upstairs, the mood changes. An intimate cocktail lounge for the slow end of the night, with specialty cocktails, a considered wine list, and the Uluwatu light fading beyond the glass.</p>
+  <p>It sits in the heart of Bingin, where the days are warm and the evenings run long. The feeling is Mediterranean: generous and unhurried. Good food, good wine and good company.</p>
+  <p>Downstairs, the courtyard opens to the sky. Lunch runs into dinner, and plates arrive to be shared.</p>
+  <p>Upstairs is the Cocktail Lounge, for later in the evening: signature cocktails, a considered wine list and the last of the light over Uluwatu.</p>
   <div class="rule"></div>
-  <p>The doors are open. Lunch and dinner every day from 12pm, and cocktails upstairs until 11pm. <a href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a>.</p>
+  <p>Lunch and dinner every day from 12pm, and cocktails upstairs until 11pm. <a href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a>.</p>
 </article>
 
 <section class="signup-section">
@@ -332,20 +332,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="signup__intro">Daily 12pm to 11pm &middot; Happy hour 5pm to 7pm</p>
     <h2 class="signup__title">Your table in Bingin is waiting</h2>
     <p class="signup__note">Walk in, or book ahead. <a class="link-btn" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a></p>
-    <p class="signup__note">Or leave your name and email for news from PESO.</p>
-    <form class="signup__form" id="signupForm" novalidate>
-      <div class="name-row">
-        <input class="field" type="text" name="firstName" id="firstName" placeholder="First name" autocomplete="given-name" required>
-        <input class="field" type="text" name="lastName" id="lastName" placeholder="Last name" autocomplete="family-name" required>
-      </div>
-      <input class="field" type="email" name="email" id="email" placeholder="Email address" autocomplete="email" required>
-      <button class="btn-submit" type="submit" id="submitBtn">Notify Me</button>
-      <p class="form-msg" id="formMsg"></p>
-    </form>
-    <div class="success" id="signupSuccess">
-      <h3>You are on the list.</h3>
-      <p>Thank you. We will email you the moment PESO opens its doors.</p>
-    </div>
   </div>
 </section>
 
@@ -375,7 +361,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var btn = document.getElementById("submitBtn");
   var successEl = document.getElementById("signupSuccess");
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  form.addEventListener("submit", function (e) {
+  if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var firstName = document.getElementById("firstName").value.trim();
     var lastName = document.getElementById("lastName").value.trim();
@@ -525,7 +511,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="nyepop__x" type="button" aria-label="Close">&times;</button>
     <p class="nyepop__eb">New Year&rsquo;s Eve at PESO &middot; 31 December</p>
     <h2 id="nyepopH">Get NYE tickets 24 hours before everyone else</h2>
-    <p class="nyepop__p">Tickets are released in tiers. Join the list and you get every new release a full day before it goes public, plus first word on Christmas Day tables.</p>
+    <p class="nyepop__p">Tickets are released in tiers. Join the list and get each new release 24 hours before it goes public.</p>
     <form class="nyepop__form" id="nyepopForm" novalidate><input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required><input class="hp-nye" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Get early access</button></form>
     <p class="nyepop__msg" id="nyepopMsg" aria-live="polite"></p>
     <p class="nyepop__legal">By signing up you agree to get emails from PESO. Unsubscribe any time.</p>
