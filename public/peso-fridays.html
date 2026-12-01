@@ -62,7 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .nav__links a:hover{color:var(--brass);opacity:1;}
 
   .mhero{position:relative;min-height:52svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 3.5rem;overflow:hidden;}
-  .mhero__bg{position:absolute;inset:0;background:url("cocktails.jpg") center/cover no-repeat;}
+  .mhero__bg{position:absolute;inset:0;background:url("drink-cocktail-strain.jpg") center/cover no-repeat;}
   .mhero__scrim{position:absolute;inset:0;background:linear-gradient(180deg, rgba(12,10,8,0.58), rgba(12,10,8,0.86));}
   .mhero__in{position:relative;z-index:2;}
   .mhero .eyebrow{font-family:var(--font-ui);font-size:0.72rem;font-weight:600;letter-spacing:0.34em;text-transform:uppercase;color:var(--brass-bright);margin:0 0 1.3rem;}
@@ -369,6 +369,66 @@ body:has(.nyebar:not([hidden])) .pnav:not(.is-stuck){top:40px;}
  .pnav .pnav__card:hover{background:none;}
 }
 </style>
+<style id="ed">
+.ed-k{display:block;font-family:var(--font-ui,"Inter",sans-serif);font-size:0.68rem;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--brass,#c69a4e);}
+.ed-h2{font-family:var(--font-display,"Lora",Georgia,serif);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2;color:var(--ivory,#f4ecdf);margin:0.7rem 0 1.1rem;text-wrap:balance;}
+.ed-p{font-family:var(--font-body,"Inter",sans-serif);font-size:1rem;line-height:1.75;color:#cbbda7;margin:0 0 1rem;}
+.ed-links{display:flex;gap:1.6rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem;}
+.ed-a{display:inline-block;font-family:var(--font-ui,"Inter",sans-serif);font-size:0.72rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--ivory,#f4ecdf);text-decoration:none;border-bottom:1px solid rgba(198,154,78,0.55);padding:0.35rem 0 0.3rem;}
+.ed-a:hover{color:var(--brass-bright,#e0b666);}
+.ed-btn{display:inline-block;padding:0.95rem 2.1rem;border-radius:999px;background:var(--brass,#c69a4e);color:var(--black,#0c0a08);font-family:var(--font-ui,"Inter",sans-serif);font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;}
+.ed-btn:hover{background:var(--brass-bright,#e0b666);}
+.ed-wrap{max-width:68rem;margin:0 auto;padding:clamp(4.5rem,9vw,7rem) 1.5rem 0;}
+.ed-center{text-align:center;max-width:44rem;margin-left:auto;margin-right:auto;}
+.ed-center .ed-links{justify-content:center;}
+.ed-day{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(198,154,78,0.2);margin-top:2.4rem;text-align:left;}
+.ed-day>div{padding:2rem 1.7rem 2.2rem;border-right:1px solid rgba(198,154,78,0.2);}
+.ed-day>div:first-child{padding-left:0;}
+.ed-day>div:last-child{border-right:0;}
+.ed-day h3{font-family:var(--font-display,"Lora",serif);font-weight:400;font-size:1.6rem;color:var(--ivory,#f4ecdf);margin:0.6rem 0 0.7rem;}
+.ed-day p{font-size:0.95rem;line-height:1.7;color:#b9ab95;margin:0 0 1.1rem;}
+.ed-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(0.5rem,1.2vw,0.9rem);}
+.ed-trio figure{margin:0;}
+.ed-trio img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;}
+.ed-trio figcaption{margin-top:0.8rem;font-family:var(--font-ui,"Inter",sans-serif);font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:#a89a85;}
+.ed-split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.8rem,5vw,5rem);align-items:center;}
+.ed-split--rev .ed-split__img{order:2;}
+.ed-split__img img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;}
+.ed-band{margin-top:clamp(4.5rem,9vw,7rem);height:clamp(20rem,60vh,38rem);background-size:cover;background-position:center;}
+.ed-evts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.6rem);margin-top:2.2rem;}
+.ed-evt{display:block;text-decoration:none;color:inherit;}
+.ed-evt img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;margin-bottom:1.1rem;transition:opacity .3s ease;}
+.ed-evt:hover img{opacity:.85;}
+.ed-evt h3{font-family:var(--font-display,"Lora",serif);font-weight:400;font-size:1.35rem;color:var(--ivory,#f4ecdf);margin:0.5rem 0 0.4rem;}
+.ed-evt p{font-size:0.92rem;line-height:1.6;color:#b9ab95;margin:0 0 0.9rem;}
+.ed-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;margin-top:2rem;}
+.ed-strip img{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+.ed-note{max-width:68rem;margin:clamp(4.5rem,9vw,7rem) auto 0;border-top:1px solid rgba(198,154,78,0.2);border-bottom:1px solid rgba(198,154,78,0.2);padding:2.2rem 1.5rem;text-align:center;}
+.ed-note p{margin:0.6rem 0 0;font-family:var(--font-display,"Lora",serif);font-size:1.2rem;color:var(--ivory,#f4ecdf);}
+.ed-hero{position:relative;min-height:74svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:9rem 1.5rem 4.5rem;background-size:cover;background-position:center;}
+.ed-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.6),rgba(12,10,8,.25) 40%,rgba(12,10,8,.92));}
+.ed-hero>div{position:relative;max-width:44rem;}
+.ed-hero h1{font-family:var(--font-display,"Lora",serif);font-weight:400;font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.1;color:var(--ivory,#f4ecdf);margin:0.9rem 0 0;}
+.ed-prose{max-width:40rem;margin:0 auto;padding:clamp(3.5rem,8vw,5.5rem) 1.5rem 0;}
+.ed-prose .lead{margin:0 0 1.4rem;font-family:var(--font-display,"Lora",Georgia,serif);font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.6;color:var(--ivory,#f4ecdf);}
+.ed-sig{max-width:68rem;margin:0 auto;padding:3rem 1.5rem 0;}
+@media (max-width:900px){.ed-evts{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:760px){
+  .ed-day{grid-template-columns:1fr;}
+  .ed-day>div{border-right:0;border-bottom:1px solid rgba(198,154,78,0.2);padding:1.6rem 0;}
+  .ed-split{grid-template-columns:1fr;gap:1.5rem;}
+  .ed-split--rev .ed-split__img{order:0;}
+  .ed-split__img img{aspect-ratio:4/3;}
+  .ed-trio{grid-template-columns:1fr 1fr;}
+  .ed-trio figure:nth-child(3){grid-column:1 / -1;}
+  .ed-trio figure:nth-child(3) img{aspect-ratio:16/10;}
+  .ed-evts{grid-template-columns:1fr 1fr;gap:1.4rem 0.8rem;}
+  .ed-evt h3{font-size:1.15rem;}
+  .ed-evt p{font-size:0.85rem;}
+  .ed-strip{grid-template-columns:repeat(2,1fr);}
+  .ed-hero{min-height:64svh;}
+}
+</style>
 </head>
 <body>
 <div class="nyebar" id="nyebar" role="region" aria-label="New Year&rsquo;s Eve tickets">
@@ -398,7 +458,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="eyebrow">Every Friday</p>
     <h1>PESO Fridays</h1>
     <p class="sub">IDR 100k cocktails until 9pm, then DJs upstairs.</p>
-    <p class="hours">Bingin, Uluwatu &middot; Courtyard, Cocktail Lounge and the roof</p>
+    <p class="hours">Bingin, Uluwatu &middot; The Courtyard and the Cocktail Lounge</p>
     <div class="cta-row" style="justify-content:center">
       <a class="btn" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a>
       <a class="btn btn--ghost" href="/menu#cocktails">See the cocktails</a>
@@ -417,7 +477,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="fact"><b>When</b><span>Every Friday</span></div>
   <div class="fact"><b>Cocktails</b><span>Selected cocktails IDR 100k until 9pm</span></div>
   <div class="fact"><b>Food</b><span>Spanish tapas and the raw bar, all night</span></div>
-  <div class="fact"><b>Music</b><span>DJs downstairs and up</span></div>
+  <div class="fact"><b>Music</b><span>Live band in the courtyard from 6pm, DJs upstairs</span></div>
   <div class="fact"><b>Where</b><span>Jl. Buana Sari, Pecatu &middot; Bingin, Uluwatu</span></div>
   <div class="fact"><b>Booking</b><span>Walk-ins welcome, but Friday fills</span></div>
 </div>
@@ -447,8 +507,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p><b>Dress?</b><br>Smart casual. No singlets, no beer-branded clothing.</p>
 </section>
 
+<section class="ed-wrap" style="padding-bottom:clamp(3rem,6vw,4.5rem)"><div class="ed-trio"><figure><img src="food-table-spread-3.jpg" alt="Tapas shared across a Friday table at PESO" loading="lazy" decoding="async"><figcaption>Dinner first</figcaption></figure><figure><img src="drink-cocktail-strain.jpg" alt="A cocktail strained at the PESO bar" loading="lazy" decoding="async"><figcaption>IDR 100k until 9pm</figcaption></figure><figure><img src="peso-night-087.jpg" alt="A Friday night upstairs at PESO" loading="lazy" decoding="async"><figcaption>Then upstairs</figcaption></figure></div></section>
 <div class="xlinks">
-  <a class="xlink" href="/jazz-night" style="background-image:url('jazz-trio.jpg')"><span><small>Every Thursday</small>Jazz Night</span></a>
+  <a class="xlink" href="/jazz-night" style="background-image:url('jazz-band.jpg')"><span><small>Every Thursday</small>Jazz Night</span></a>
   <a class="xlink" href="/menu" style="background-image:url('peso-night-047.jpg')"><span><small>Eat and drink</small>The Menu</span></a>
   <a class="xlink" href="/whats-on" style="background-image:url('peso-night-087.jpg')"><span><small>Every week</small>What&rsquo;s On</span></a>
 </div>
@@ -627,6 +688,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if(bx) bx.addEventListener('click',function(){document.getElementById('nyebar').hidden=true;try{sessionStorage.setItem('peso_nyebar_x','1');}catch(e){}dl('bar_close');});
   var pop=document.getElementById('nyepop'), ov=document.getElementById('nyepopOv');
   if(!pop) return;
+  if(/^\/(menu|breakfast|private-events|find-us|christmas|dining)(\/|$)/.test(location.pathname)) return;
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="sevenrooms.com"]');if(a){var o=get();o.acted=Date.now();set(o);}},true);
   var s=get(), now=Date.now();
   if((s.acted&&now-s.acted<30*864e5)||(s.joined)||(s.closed&&now-s.closed<2*864e5)) return;
   var shown=false, last=null;
@@ -676,6 +739,18 @@ document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href*="sevenrooms.com"]');
   if(!a||typeof gtag!=='function')return;
   gtag('event','conversion',{send_to:'AW-18565978366/_IhKCLLvjsEdEP6x-ZRF',value:1.0,currency:'IDR',transport_type:'beacon'});
+},true);
+</script>
+<script id="peso-events">
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||typeof gtag!=='function') return;
+  var h=a.getAttribute('href')||'', p=location.pathname, ev=null;
+  if(/sevenrooms\.com/.test(h)) ev='book_click';
+  else if(/wa\.me\//.test(h)) ev=(/private-events/.test(p)||/private%20event/i.test(h))?'event_enquiry':'whatsapp_click';
+  else if(/^mailto:/.test(h)) ev=/private-events/.test(p)?'event_enquiry':'email_click';
+  else if(/^tel:/.test(h)) ev='phone_click';
+  else if(/^\/menu(#|$)|^\/breakfast(#|$)/.test(h)) ev='menu_click';
+  if(ev) gtag('event',ev,{page_path:p,link_url:a.href});
 },true);
 </script>
 </body>
