@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PESO Door · Guestlist</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0a08;--ivory:#f4ecdf;--muted:#a89a85;--brass:#c69a4e;--line:rgba(198,154,78,0.25);--card:#15120e;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--ink);color:var(--ivory);font-family:"Inter",-apple-system,sans-serif;font-weight:300;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+.k{font-size:0.66rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--brass);font-weight:500;}
+header{position:sticky;top:0;z-index:5;background:rgba(12,10,8,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0.9rem 1rem;}
+.bar{max-width:60rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;}
+.brand{font-family:"Lora",serif;font-size:1.25rem;letter-spacing:0.2em;margin-right:auto;}
+.tabs{display:flex;gap:0.4rem;}
+button,.btn,input,select{font:inherit;}
+button,.btn{background:transparent;color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:0.5rem 0.95rem;font-size:0.78rem;letter-spacing:0.06em;cursor:pointer;min-height:2.4rem;}
+button.on,.btn.primary{background:var(--brass);color:var(--ink);border-color:var(--brass);font-weight:600;}
+input[type=date],input[type=search]{background:var(--card);color:var(--ivory);border:1px solid var(--line);border-radius:6px;padding:0.5rem 0.7rem;min-height:2.4rem;color-scheme:dark;}
+main{max-width:60rem;margin:0 auto;padding:1.2rem 1rem 4rem;}
+.row{display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1rem;}
+.sum{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.4rem 0 1.4rem;}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0.55rem 0.8rem;min-width:6.5rem;}
+.chip b{display:block;font-family:"Lora",serif;font-weight:400;font-size:1.3rem;}
+.chip span{font-size:0.72rem;color:var(--muted);}
+h2{font-family:"Lora",serif;font-weight:400;font-size:1.3rem;margin:1.6rem 0 0.5rem;display:flex;justify-content:space-between;align-items:baseline;}
+h2 small{font-family:"Inter";font-size:0.78rem;color:var(--muted);}
+table{width:100%;border-collapse:collapse;}
+td,th{padding:0.65rem 0.5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;}
+th{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+td.n{font-weight:400;}
+td.ph{color:#cbbda7;white-space:nowrap;}
+td.t{color:var(--muted);font-size:0.8rem;white-space:nowrap;}
+.tick{width:2.6rem;}
+.tick input{width:1.6rem;height:1.6rem;accent-color:var(--brass);cursor:pointer;}
+tr.in td.n{color:var(--brass);}
+.box{display:none;width:1.1rem;height:1.1rem;border:1.5px solid #000;}
+.empty,.err{color:var(--muted);padding:2rem 0;text-align:center;}
+.err{color:#e8a27a;}
+.links{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:0.85rem;color:#cbbda7;}
+.links code{background:var(--card);padding:0.1rem 0.35rem;border-radius:4px;font-size:0.8rem;color:var(--ivory);word-break:break-all;}
+.links li{margin:0.25rem 0 0.25rem 1.1rem;}
+.add{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin:0 0 0.8rem;padding:0.8rem;border:1px solid var(--line);border-radius:10px;background:#100d0a;}
+.add input[type=text],.add input[type=tel],.add select{background:var(--card);color:var(--ivory);border:1px solid var(--line);border-radius:6px;padding:0.5rem 0.7rem;min-height:2.4rem;}
+.add #aName{flex:2;min-width:10rem;} .add #aPhone{flex:1;min-width:8rem;} .add select{color-scheme:dark;}
+.ain{display:flex;gap:0.35rem;align-items:center;font-size:0.85rem;color:#cbbda7;}
+.ain input{width:1.2rem;height:1.2rem;accent-color:var(--brass);}
+.live{font-size:0.75rem;color:var(--muted);margin:0 0 0.6rem;}
+.live:before{content:"";display:inline-block;width:0.5rem;height:0.5rem;border-radius:50%;background:#4caf50;margin-right:0.45rem;vertical-align:middle;}
+.tag{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--brass);border:1px solid var(--line);border-radius:4px;padding:0.05rem 0.3rem;margin-left:0.4rem;}
+.rm{border:0;color:var(--muted);min-height:auto;padding:0.2rem 0.4rem;font-size:1rem;}
+@media print{.tag,.rm{display:none !important;}}
+.print-head{display:none;}
+@media print{
+  @page{size:A4;margin:12mm;}
+  body{background:#fff;color:#000;font-size:11pt;}
+  header,.row,.sum,.noprint,.links,#tallyView{display:none !important;}
+  .print-head{display:block;margin-bottom:6mm;}
+  .print-head b{font-size:16pt;font-family:"Lora",serif;font-weight:500;}
+  main{padding:0;max-width:none;}
+  h2{color:#000;font-size:13pt;margin:5mm 0 1mm;break-after:avoid;}
+  h2 small{color:#333;}
+  td,th{border-bottom:1px solid #bbb;color:#000;padding:1.6mm 1.5mm;}
+  td.ph,td.t{color:#000;}
+  tr.in td.n{color:#000;}
+  .tick input{display:none;}
+  .box{display:inline-block;}
+  tr{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <span class="brand">PESO · Door</span>
+  <div class="tabs noprint"><button id="tabList" class="on">Guestlist</button><button id="tabTally">Promoter tally</button></div>
+</div></header>
+
+<main>
+  <div id="listView">
+    <div class="row">
+      <button id="prev" aria-label="Previous night">&larr;</button>
+      <input type="date" id="night">
+      <button id="next" aria-label="Next night">&rarr;</button>
+      <button id="today">Tonight</button>
+      <input type="search" id="q" placeholder="Search name" style="flex:1;min-width:9rem">
+      <button class="btn primary" id="print">Print list</button>
+    </div>
+    <form class="add noprint" id="addForm" autocomplete="off">
+      <input type="text" id="aName" placeholder="Add a name" required>
+      <select id="aProm" required><option value="" disabled selected>Whose list?</option></select>
+      <input type="tel" id="aPhone" placeholder="Mobile (optional)">
+      <label class="ain"><input type="checkbox" id="aIn" checked> Arrived</label>
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <p class="live noprint" id="live"></p>
+    <div class="print-head"><b>PESO Guestlist</b><br><span id="phNight"></span> · <span id="phCount"></span></div>
+    <div class="sum" id="sum"></div>
+    <div id="list"><p class="empty">Loading…</p></div>
+  </div>
+
+  <div id="tallyView" hidden>
+    <div class="row">
+      <label class="k" for="from">From</label><input type="date" id="from">
+      <label class="k" for="to">To</label><input type="date" id="to">
+      <button id="tallyGo">Update</button>
+      <button class="btn primary" id="csv">Download spreadsheet</button>
+    </div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem">Arrived counts only include guests ticked in at the door. Pay on arrived, not signed up.</p>
+    <div id="tally"><p class="empty">Loading…</p></div>
+  </div>
+
+  <div class="links noprint">
+    <p class="k" style="margin-bottom:0.6rem">Promoter links</p>
+    <p>Each link pre-selects the promoter on the sign-up form.</p>
+    <ul id="plinks"></ul>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEYNAME='peso_door_key', key='';
+  try{var h=new URLSearchParams(location.hash.slice(1)).get('k');if(h){localStorage.setItem(KEYNAME,h);history.replaceState(null,'',location.pathname);} key=localStorage.getItem(KEYNAME)||'';}catch(e){}
+  var $=function(id){return document.getElementById(id);};
+  function bali(off){return new Date(Date.now()+8*3600e3+(off||0)*864e5).toISOString().slice(0,10);}
+  function nice(iso){var d=new Date(iso+'T00:00:00Z');return d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+  function api(path,opt){opt=opt||{};opt.headers=Object.assign({'X-Door-Key':key,'Content-Type':'application/json'},opt.headers||{});
+    return fetch(path,opt).then(function(r){if(r.status===401)throw 'auth';return r;});}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function authFail(el){el.innerHTML='<p class="err">This door link is not valid. Ask Kyle for the current door link.</p>';}
+  if(!key){authFail($('list'));authFail($('tally'));return;}
+
+  var data=null;
+  $('night').value=bali(0);
+  function shift(n){var d=new Date($('night').value+'T00:00:00Z');d=new Date(d.getTime()+n*864e5);$('night').value=d.toISOString().slice(0,10);load();}
+  $('prev').onclick=function(){shift(-1);};$('next').onclick=function(){shift(1);};
+  $('today').onclick=function(){$('night').value=bali(0);load();};
+  $('night').onchange=load;$('q').oninput=render;$('print').onclick=function(){$('q').value='';render();window.print();};
+
+  function load(){
+    return api('/api/door/list?night='+encodeURIComponent($('night').value)).then(function(r){return r.json();})
+      .then(function(j){data=j;render();$('live').textContent='Live list · updated '+new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' · refreshes every 10 seconds';}).catch(function(e){if(e==='auth')authFail($('list'));else $('list').innerHTML='<p class="err">Could not load the list. Check the connection.</p>';});
+  }
+  function render(){
+    if(!data)return;
+    var q=$('q').value.trim().toLowerCase(), g=data.guests.filter(function(x){return !q||x.name.toLowerCase().indexOf(q)>-1;});
+    var arrived=data.guests.filter(function(x){return x.arrived;}).length;
+    $('phNight').textContent=nice(data.night);$('phCount').textContent=data.guests.length+' names';
+    var by={};data.guests.forEach(function(x){(by[x.promoter]=by[x.promoter]||{n:0,a:0});by[x.promoter].n++;if(x.arrived)by[x.promoter].a++;});
+    var chips='<div class="chip"><b>'+data.guests.length+'</b><span>On the list</span></div><div class="chip"><b>'+arrived+'</b><span>Arrived</span></div>';
+    Object.keys(by).sort().forEach(function(p){chips+='<div class="chip"><b>'+by[p].a+' / '+by[p].n+'</b><span>'+esc(p)+'</span></div>';});
+    $('sum').innerHTML=chips;
+    if(!g.length){$('list').innerHTML='<p class="empty">'+(q?'No names match.':'No one on the list for '+nice(data.night)+' yet.')+'</p>';return;}
+    var groups={};g.forEach(function(x){(groups[x.promoter]=groups[x.promoter]||[]).push(x);});
+    var html='';
+    Object.keys(groups).sort(function(a,b){return a.localeCompare(b);}).forEach(function(p){
+      var rows=groups[p];
+      html+='<h2>'+esc(p)+'<small>'+rows.length+(rows.length===1?' name':' names')+'</small></h2><table><thead><tr><th class="tick">In</th><th>Name</th><th>Mobile</th><th class="noprint">Signed up</th></tr></thead><tbody>';
+      rows.forEach(function(x){
+        var t=new Date(x.created_at.replace(' ','T')+'Z');var ts=t.toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Makassar'});
+        html+='<tr class="'+(x.arrived?'in':'')+'"><td class="tick"><input type="checkbox" data-id="'+x.id+'" '+(x.arrived?'checked':'')+' aria-label="Arrived: '+esc(x.name)+'"><span class="box"></span></td><td class="n">'+esc(x.name)+(x.source==='door'?'<span class="tag">door</span><button class="rm" data-id="'+x.id+'" data-name="'+esc(x.name)+'" aria-label="Remove">&times;</button>':'')+'</td><td class="ph">'+esc(x.phone||'')+'</td><td class="t noprint">'+ts+'</td></tr>';
+      });
+      html+='</tbody></table>';
+    });
+    $('list').innerHTML=html;
+  }
+  $('list').addEventListener('change',function(e){
+    var c=e.target;if(!c.dataset||!c.dataset.id)return;
+    var id=Number(c.dataset.id),on=c.checked;
+    data.guests.forEach(function(x){if(x.id===id)x.arrived=on?1:0;});render();
+    api('/api/door/checkin',{method:'POST',body:JSON.stringify({id:id,arrived:on})}).catch(function(){alert('Could not save that tick. Check the connection and try again.');load();});
+  });
+  setInterval(function(){if(!$('listView').hidden&&document.visibilityState==='visible')load();},10000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
+
+
+  var PROMS=['Watto','Calis','Scotty','Zak','Discrow','Steely','BLKE','Door'];
+  PROMS.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p==='Door'?'Door / no promoter':p;$('aProm').appendChild(o);});
+  $('addForm').addEventListener('submit',function(e){e.preventDefault();
+    var b=this.querySelector('button');b.disabled=true;
+    api('/api/door/add',{method:'POST',body:JSON.stringify({name:$('aName').value,promoter:$('aProm').value,phone:$('aPhone').value,night:$('night').value,arrived:$('aIn').checked})})
+      .then(function(r){return r.json();}).then(function(j){if(!j.ok)throw 0;$('aName').value='';$('aPhone').value='';$('aName').focus();return load();})
+      .catch(function(){alert('Could not add that name. Check the name and promoter, then try again.');})
+      .then(function(){b.disabled=false;});
+  });
+  $('list').addEventListener('click',function(e){
+    var r=e.target.closest&&e.target.closest('.rm');if(!r)return;
+    if(!confirm('Remove '+r.dataset.name+' from the list?'))return;
+    api('/api/door/remove',{method:'POST',body:JSON.stringify({id:Number(r.dataset.id)})}).then(load);
+  });
+  // tally
+  $('from').value=bali(0).slice(0,8)+'01';$('to').value=bali(0);
+  function loadTally(){
+    api('/api/door/tally?from='+$('from').value+'&to='+$('to').value).then(function(r){return r.json();}).then(function(j){
+      if(!j.totals.length){$('tally').innerHTML='<p class="empty">No guestlist names between those dates.</p>';return;}
+      var h='<table><thead><tr><th>Promoter</th><th>Signed up</th><th>Arrived</th><th>Show rate</th></tr></thead><tbody>';
+      j.totals.forEach(function(t){var a=t.arrived||0;h+='<tr><td class="n">'+esc(t.promoter)+'</td><td>'+t.signed_up+'</td><td><b>'+a+'</b></td><td>'+(t.signed_up?Math.round(a*100/t.signed_up):0)+'%</td></tr>';});
+      h+='</tbody></table><h2>By night<small>'+nice(j.from)+' to '+nice(j.to)+'</small></h2><table><thead><tr><th>Night</th><th>Promoter</th><th>Signed up</th><th>Arrived</th></tr></thead><tbody>';
+      j.nights.forEach(function(t){h+='<tr><td class="t">'+t.night+'</td><td>'+esc(t.promoter)+'</td><td>'+t.signed_up+'</td><td>'+(t.arrived||0)+'</td></tr>';});
+      $('tally').innerHTML=h+'</tbody></table>';
+    }).catch(function(e){if(e==='auth')authFail($('tally'));else $('tally').innerHTML='<p class="err">Could not load the tally.</p>';});
+  }
+  $('tallyGo').onclick=loadTally;
+  $('csv').onclick=function(){
+    api('/api/door/csv?from='+$('from').value+'&to='+$('to').value).then(function(r){return r.blob();}).then(function(b){
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='peso-guestlist-'+$('from').value+'-to-'+$('to').value+'.csv';document.body.appendChild(a);a.click();a.remove();
+    }).catch(function(){alert('Could not download the spreadsheet.');});
+  };
+  function tab(t){$('listView').hidden=t!=='list';$('tallyView').hidden=t!=='tally';$('tabList').classList.toggle('on',t==='list');$('tabTally').classList.toggle('on',t==='tally');if(t==='tally')loadTally();}
+  $('tabList').onclick=function(){tab('list');};$('tabTally').onclick=function(){tab('tally');};
+
+  ['Watto','Calis','Scotty','Zak','Discrow','Steely','BLKE'].forEach(function(p){
+    var li=document.createElement('li');li.innerHTML='<b>'+p+'</b>: <code>pesobali.com/guestlist?p='+p.toLowerCase()+'</code>';$('plinks').appendChild(li);});
+  load();
+})();
+</script>
+</body>
+</html>
