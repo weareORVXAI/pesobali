@@ -146,9 +146,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   try{var qd=new URLSearchParams(location.search).get('d');if(qd)for(var j=0;j<ns.options.length;j++)if(ns.options[j].value===qd)ns.selectedIndex=j;}catch(e){}
   // each night shows its own lists: the DJ lineup on event nights, promoters otherwise
   var ps=document.getElementById('glProm');
-  function fillProm(){var keep=ps.value;P=NIGHTS[ns.value]||BASE;var dj=!!NIGHTS[ns.value];ps.innerHTML='';
-    var o0=document.createElement('option');o0.value='';o0.disabled=true;o0.selected=true;o0.textContent=dj?'Choose your DJ':'Choose your promoter';ps.appendChild(o0);
-    P.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;ps.appendChild(o);});
+  function fillProm(){var keep=ps.value,djs=NIGHTS[ns.value];P=djs?djs.concat(BASE):BASE;ps.innerHTML='';
+    var o0=document.createElement('option');o0.value='';o0.disabled=true;o0.selected=true;o0.textContent=djs?'Choose your DJ or promoter':'Choose your promoter';ps.appendChild(o0);
+    function grp(label,names){var g=label?document.createElement('optgroup'):ps;if(label){g.label=label;ps.appendChild(g);}
+      names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;g.appendChild(o);});}
+    if(djs){grp('DJs',djs);grp('Promoters',BASE);}else grp(null,BASE);
     P.forEach(function(n){if(n===keep)ps.value=n;});}
   fillProm();ns.addEventListener('change',fillProm);
   // preselect from ?p=watto or ?promoter=watto (matches the start of a name, so ?p=colas works)

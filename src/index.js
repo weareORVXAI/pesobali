@@ -12,7 +12,8 @@ const NIGHT_LISTS = {
   '2026-12-24': ["Colas", "Demain", "Luke Hooey", "Fitzperc", "DJ3IZ", "Clay Edger"],
   '2026-12-31': ["Scotty Cal B2B Discrow", "Brad Watts", "Colas", "Kaiser", "DJ3iz", "Demain", "Captain Conner", "It’s Blvke", "Fitzperc"],
 };
-const listFor = (night) => NIGHT_LISTS[night] || PROMOTERS;
+// Event nights: that night's DJs first, then the regular promoters.
+const listFor = (night) => (NIGHT_LISTS[night] ? NIGHT_LISTS[night].concat(PROMOTERS) : PROMOTERS);
 const pick = (night, v) => listFor(night).find((p) => p.toLowerCase() === String(v || '').toLowerCase());
 const HOSTS = ['pesobali.com', 'www.pesobali.com'];
 
