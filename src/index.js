@@ -7,6 +7,13 @@
 // Everything else is served from ./public.
 
 const PROMOTERS = ['Watto', 'Calis', 'Scotty', 'Zak', 'Discrow', 'Steely', 'BLKE'];
+// Event nights use that night's DJ lineup as the guestlists instead of the promoter list.
+const NIGHT_LISTS = {
+  '2026-12-24': ["Colas", "Demain", "Luke Hooey", "Fitzperc", "DJ3IZ", "Clay Edger"],
+  '2026-12-31': ["Scotty Cal B2B Discrow", "Brad Watts", "Colas", "Kaiser", "DJ3iz", "Demain", "Captain Conner", "It’s Blvke", "Fitzperc"],
+};
+const listFor = (night) => NIGHT_LISTS[night] || PROMOTERS;
+const pick = (night, v) => listFor(night).find((p) => p.toLowerCase() === String(v || '').toLowerCase());
 const HOSTS = ['pesobali.com', 'www.pesobali.com'];
 
 const json = (data, status = 200) =>
@@ -47,8 +54,8 @@ async function signup(request, env) {
   const name = clean(b.name, 80);
   const email = clean(b.email, 120).toLowerCase();
   const phone = clean(b.phone, 30);
-  const promoter = PROMOTERS.find((p) => p.toLowerCase() === String(b.promoter || '').toLowerCase());
   const night = clean(b.night, 10);
+  const promoter = pick(night, b.promoter);
   const today = baliToday();
   if (name.length < 2) return json({ ok: false, error: 'name' }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: 'email' }, 400);
@@ -77,7 +84,7 @@ async function list(env, url) {
   const { results } = await env.DB.prepare(
     'SELECT id, name, email, phone, promoter, source, arrived, arrived_at, created_at FROM guests WHERE night=? ORDER BY promoter COLLATE NOCASE, name COLLATE NOCASE'
   ).bind(night).all();
-  return json({ ok: true, night, promoters: PROMOTERS, guests: results });
+  return json({ ok: true, night, promoters: listFor(night), guests: results });
 }
 
 async function doorAdd(request, env) {
@@ -85,8 +92,8 @@ async function doorAdd(request, env) {
   const name = clean(b.name, 80);
   const phone = clean(b.phone, 30) || null;
   const email = clean(b.email, 120).toLowerCase() || null;
-  const promoter = b.promoter === 'Door' ? 'Door' : PROMOTERS.find((p) => p.toLowerCase() === String(b.promoter || '').toLowerCase());
   const night = isDate(b.night) ? b.night : baliToday();
+  const promoter = b.promoter === 'Door' ? 'Door' : pick(night, b.promoter);
   if (name.length < 2) return json({ ok: false, error: 'name' }, 400);
   if (!promoter) return json({ ok: false, error: 'promoter' }, 400);
   if (email) {

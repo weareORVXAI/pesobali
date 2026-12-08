@@ -150,7 +150,7 @@ tr.in td.n{color:var(--brass);}
     if(!data)return;
     var q=$('q').value.trim().toLowerCase(), g=data.guests.filter(function(x){return !q||x.name.toLowerCase().indexOf(q)>-1;});
     var arrived=data.guests.filter(function(x){return x.arrived;}).length;
-    $('phNight').textContent=nice(data.night);$('phCount').textContent=data.guests.length+' names';
+    $('phNight').textContent=nice(data.night);if(typeof setProms==='function')setProms(data.promoters);$('phCount').textContent=data.guests.length+' names';
     var by={};data.guests.forEach(function(x){(by[x.promoter]=by[x.promoter]||{n:0,a:0});by[x.promoter].n++;if(x.arrived)by[x.promoter].a++;});
     var chips='<div class="chip"><b>'+data.guests.length+'</b><span>On the list</span></div><div class="chip"><b>'+arrived+'</b><span>Arrived</span></div>';
     Object.keys(by).sort().forEach(function(p){chips+='<div class="chip"><b>'+by[p].a+' / '+by[p].n+'</b><span>'+esc(p)+'</span></div>';});
@@ -179,8 +179,11 @@ tr.in td.n{color:var(--brass);}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
 
 
-  var PROMS=['Watto','Calis','Scotty','Zak','Discrow','Steely','BLKE','Door'];
-  PROMS.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p==='Door'?'Door / no promoter':p;$('aProm').appendChild(o);});
+  var PROMS=['Watto','Calis','Scotty','Zak','Discrow','Steely','BLKE'];
+  function setProms(list){list=(list||PROMS).concat(['Door']);var keep=$('aProm').value;$('aProm').innerHTML='';
+    list.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p==='Door'?'Door / no list':p;$('aProm').appendChild(o);});
+    if(list.indexOf(keep)>-1)$('aProm').value=keep;}
+  setProms();
   $('addForm').addEventListener('submit',function(e){e.preventDefault();
     var b=this.querySelector('button');b.disabled=true;
     api('/api/door/add',{method:'POST',body:JSON.stringify({name:$('aName').value,promoter:$('aProm').value,phone:$('aPhone').value,night:$('night').value,arrived:$('aIn').checked})})

@@ -98,7 +98,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="hero"><div>
   <p class="k">Bingin &middot; Uluwatu</p>
   <h1>Guestlist</h1>
-  <p class="sub">Add your name to your promoter&rsquo;s list.</p>
+  <p class="sub">Add your name to your DJ or promoter&rsquo;s list.</p>
 </div></section>
 
 <main class="wrap">
@@ -110,16 +110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <select name="night" required id="glNight"></select>
     </label>
     <label>Whose list are you on?
-      <select name="promoter" required>
-        <option value="" disabled selected>Choose your promoter</option>
-        <option value="Watto">Watto</option>
-        <option value="Calis">Calis</option>
-        <option value="Scotty">Scotty</option>
-        <option value="Zak">Zak</option>
-        <option value="Discrow">Discrow</option>
-        <option value="Steely">Steely</option>
-        <option value="BLKE">BLKE</option>
-      </select>
+      <select name="promoter" required id="glProm"></select>
     </label>
     <label class="chk"><input type="checkbox" name="age" required><span>I&rsquo;m 18 or over.</span></label>
     <label class="chk"><input type="checkbox" name="news"><span>Email me PESO news and event releases. Optional.</span></label>
@@ -141,16 +132,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 (function(){
-  var P=['Watto', 'Calis', 'Scotty', 'Zak', 'Discrow', 'Steely', 'BLKE'];
+  var BASE=['Watto', 'Calis', 'Scotty', 'Zak', 'Discrow', 'Steely', 'BLKE'];
+  var NIGHTS={'2026-12-24':["Colas", "Demain", "Luke Hooey", "Fitzperc", "DJ3IZ", "Clay Edger"],'2026-12-31':["Scotty Cal B2B Discrow", "Brad Watts", "Colas", "Kaiser", "DJ3iz", "Demain", "Captain Conner", "It’s Blvke", "Fitzperc"]};
+  var P=BASE;
   var f=document.getElementById('gl'),m=document.getElementById('glMsg');
   var ns=document.getElementById('glNight'),base=new Date(Date.now()+8*3600e3);
-  for(var i=0;i<14;i++){var d=new Date(base.getTime()+i*864e5),iso=d.toISOString().slice(0,10);
+  var EV={'2026-12-24':'Christmas Eve','2026-12-31':'New Year\u2019s Eve'},today=base.toISOString().slice(0,10),ds=[];
+  for(var i=0;i<14;i++)ds.push(new Date(base.getTime()+i*864e5).toISOString().slice(0,10));
+  Object.keys(EV).forEach(function(k){if(k>=today&&ds.indexOf(k)<0)ds.push(k);});ds.sort();
+  ds.forEach(function(iso){var d=new Date(iso+'T00:00:00Z');
     var lab=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
-    var o=document.createElement('option');o.value=iso;o.textContent=(i===0?'Tonight, ':'')+lab;ns.appendChild(o);}
+    var o=document.createElement('option');o.value=iso;o.textContent=(EV[iso]?EV[iso]+', ':(iso===today?'Tonight, ':''))+lab;ns.appendChild(o);});
   try{var qd=new URLSearchParams(location.search).get('d');if(qd)for(var j=0;j<ns.options.length;j++)if(ns.options[j].value===qd)ns.selectedIndex=j;}catch(e){}
-  // preselect from ?p=watto or ?promoter=watto
+  // each night shows its own lists: the DJ lineup on event nights, promoters otherwise
+  var ps=document.getElementById('glProm');
+  function fillProm(){var keep=ps.value;P=NIGHTS[ns.value]||BASE;var dj=!!NIGHTS[ns.value];ps.innerHTML='';
+    var o0=document.createElement('option');o0.value='';o0.disabled=true;o0.selected=true;o0.textContent=dj?'Choose your DJ':'Choose your promoter';ps.appendChild(o0);
+    P.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;ps.appendChild(o);});
+    P.forEach(function(n){if(n===keep)ps.value=n;});}
+  fillProm();ns.addEventListener('change',fillProm);
+  // preselect from ?p=watto or ?promoter=watto (matches the start of a name, so ?p=colas works)
   try{var q=new URLSearchParams(location.search),v=(q.get('p')||q.get('promoter')||'').toLowerCase();
-    P.forEach(function(n){if(n.toLowerCase()===v)f.promoter.value=n;});}catch(e){}
+    if(v)P.forEach(function(n){var k=n.toLowerCase().replace(/[^a-z0-9]/g,'');if(k===v.replace(/[^a-z0-9]/g,'')||k.indexOf(v.replace(/[^a-z0-9]/g,''))===0)ps.value=n;});}catch(e){}
   function e164(p){p=(p||'').replace(/[^\d+]/g,'');if(!p)return null;if(p[0]==='+')return p;if(p.indexOf('62')===0)return '+'+p;if(p[0]==='0')return '+62'+p.slice(1);if(p[0]==='8')return '+62'+p;return '+'+p;}
   var H={'Content-Type':'application/json','revision':'2024-10-15'},C='https://a.klaviyo.com/client/',K='?company_id=U2AHmv';
   function ev(profile){
