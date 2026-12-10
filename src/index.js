@@ -6,14 +6,11 @@
 //          GET  /api/door/csv?from=&to=&k=(key in query so the browser can download)
 // Everything else is served from ./public.
 
-const PROMOTERS = ['Watto', 'Calis', 'Scotty', 'Zak', 'Discrow', 'Steely', 'BLKE'];
-// Event nights use that night's DJ lineup as the guestlists instead of the promoter list.
-const NIGHT_LISTS = {
-  '2026-12-24': ["Colas", "Demain", "Luke Hooey", "Fitzperc", "DJ3IZ", "Clay Edger"],
-  '2026-12-31': ["Scotty Cal B2B Discrow", "Brad Watts", "Colas", "Kaiser", "DJ3iz", "Demain", "Captain Conner", "It’s Blvke", "Fitzperc"],
-};
-// Event nights: that night's DJs first, then the regular promoters.
-const listFor = (night) => (NIGHT_LISTS[night] ? NIGHT_LISTS[night].concat(PROMOTERS) : PROMOTERS);
+// The DJs and promoters whose guestlists run every night at PESO (spellings match the Christmas Eve poster).
+const PROMOTERS = ["It’s Blvke", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Conor", "Brad Watto", "Scotty Cal", "Ryan Crowe (Discrow)", "Kaiser"];
+const listFor = () => PROMOTERS;
+// Ticketed event nights are sold on Megatix, not through the guestlist.
+const TICKETED = ['2026-12-24', '2026-12-31'];
 const pick = (night, v) => listFor(night).find((p) => p.toLowerCase() === String(v || '').toLowerCase());
 const HOSTS = ['pesobali.com', 'www.pesobali.com'];
 
@@ -65,6 +62,7 @@ async function signup(request, env) {
   if (!isDate(night) || night < today || night > new Date(Date.now() + 8 * 3600e3 + 60 * 864e5).toISOString().slice(0, 10))
     return json({ ok: false, error: 'night' }, 400);
   if (!b.over18) return json({ ok: false, error: 'age' }, 400);
+  if (TICKETED.includes(night)) return json({ ok: false, error: 'ticketed' }, 400);
   const ip = request.headers.get('cf-connecting-ip') || '';
   // light abuse limit: 20 sign-ups per IP per hour
   const recent = await env.DB.prepare(

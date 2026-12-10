@@ -22,7 +22,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google tag -->
 
 <title>Guestlist | PESO, Bingin, Uluwatu</title>
-<meta name="description" content="Put your name on the guestlist at PESO, Bingin, Uluwatu. Choose your promoter, add your details and give your name at the door.">
+<meta name="description" content="Put your name on the guestlist at PESO, Bingin, Uluwatu, any night. Choose your DJ, add your details and give your name at the door.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://pesobali.com/guestlist">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -67,6 +67,8 @@ button:disabled{opacity:.6;cursor:wait;}
 .done p{color:#cbbda7;}
 .info{margin-top:2.6rem;padding-top:1.8rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;font-size:0.88rem;color:#cbbda7;}
 .info b{display:block;margin-bottom:0.2rem;}
+.tnote{font-size:0.82rem;color:#a89a85;margin:-0.4rem 0 0.2rem;line-height:1.5;}
+.tnote a{color:var(--brass);}
 .small{margin-top:2rem;font-size:0.75rem;color:#7f7466;text-align:center;line-height:1.6;}
 </style>
 <!-- Meta Pixel Code -->
@@ -109,6 +111,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <label>Which night?
       <select name="night" required id="glNight"></select>
     </label>
+    <p class="tnote">Christmas Eve and New Year&rsquo;s Eve are ticketed: <a href="/christmas-eve">Christmas Eve tickets</a> &middot; <a href="/new-years-eve">NYE tickets</a></p>
     <label>Whose list are you on?
       <select name="promoter" required id="glProm"></select>
     </label>
@@ -127,19 +130,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div><b>Where</b>Jl. Buana Sari, Pecatu<br>Bingin, next to 7AM Bakers</div>
     <div><b>At the door</b>18+ with photo ID<br>Smart casual</div>
   </div>
-  <p class="small">Your details go to PESO and your promoter for this guestlist. We only email you news if you tick the box. <a href="/privacy">Privacy</a></p>
+  <p class="small">Your details go to PESO and the DJ whose list you are on. We only email you news if you tick the box. <a href="/privacy">Privacy</a></p>
 </main>
 
 <script>
 (function(){
-  var BASE=['Watto', 'Calis', 'Scotty', 'Zak', 'Discrow', 'Steely', 'BLKE'];
-  var NIGHTS={'2026-12-24':["Colas", "Demain", "Luke Hooey", "Fitzperc", "DJ3IZ", "Clay Edger"],'2026-12-31':["Scotty Cal B2B Discrow", "Brad Watts", "Colas", "Kaiser", "DJ3iz", "Demain", "Captain Conner", "It’s Blvke", "Fitzperc"]};
+  var BASE=["It’s Blvke", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Conor", "Brad Watto", "Scotty Cal", "Ryan Crowe (Discrow)", "Kaiser"];
+  var NIGHTS={};
+  var SLUG={"itsblvke": "It’s Blvke", "venuto": "Venuto", "teasy": "Teasy", "lukeybagus": "Lukeybagus", "clayedger": "Clay Edger", "colas": "Colas", "3iz": "3IZ", "fitzperc": "Fitzperc", "demianmuller": "Demian Muller", "captainconor": "Captain Conor", "bradwatto": "Brad Watto", "scottycal": "Scotty Cal", "discrow": "Ryan Crowe (Discrow)", "kaiser": "Kaiser"},ALIAS={"blvke": "itsblvke", "blke": "itsblvke", "watto": "bradwatto", "scotty": "scottycal", "ryancrowe": "discrow", "edger": "clayedger", "demian": "demianmuller", "captainconner": "captainconor", "dj3iz": "3iz", "lukehooey": "lukeybagus"};
   var P=BASE;
   var f=document.getElementById('gl'),m=document.getElementById('glMsg');
   var ns=document.getElementById('glNight'),base=new Date(Date.now()+8*3600e3);
   var EV={'2026-12-24':'Christmas Eve','2026-12-31':'New Year\u2019s Eve'},today=base.toISOString().slice(0,10),ds=[];
   for(var i=0;i<14;i++)ds.push(new Date(base.getTime()+i*864e5).toISOString().slice(0,10));
-  Object.keys(EV).forEach(function(k){if(k>=today&&ds.indexOf(k)<0)ds.push(k);});ds.sort();
+  ds=ds.filter(function(k){return !EV[k];});ds.sort();
   ds.forEach(function(iso){var d=new Date(iso+'T00:00:00Z');
     var lab=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
     var o=document.createElement('option');o.value=iso;o.textContent=(EV[iso]?EV[iso]+', ':(iso===today?'Tonight, ':''))+lab;ns.appendChild(o);});
@@ -147,15 +151,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // each night shows its own lists: the DJ lineup on event nights, promoters otherwise
   var ps=document.getElementById('glProm');
   function fillProm(){var keep=ps.value,djs=NIGHTS[ns.value];P=djs?djs.concat(BASE):BASE;ps.innerHTML='';
-    var o0=document.createElement('option');o0.value='';o0.disabled=true;o0.selected=true;o0.textContent=djs?'Choose your DJ or promoter':'Choose your promoter';ps.appendChild(o0);
+    var o0=document.createElement('option');o0.value='';o0.disabled=true;o0.selected=true;o0.textContent='Choose your DJ';ps.appendChild(o0);
     function grp(label,names){var g=label?document.createElement('optgroup'):ps;if(label){g.label=label;ps.appendChild(g);}
       names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;g.appendChild(o);});}
     if(djs){grp('DJs',djs);grp('Promoters',BASE);}else grp(null,BASE);
     P.forEach(function(n){if(n===keep)ps.value=n;});}
   fillProm();ns.addEventListener('change',fillProm);
-  // preselect from ?p=watto or ?promoter=watto (matches the start of a name, so ?p=colas works)
-  try{var q=new URLSearchParams(location.search),v=(q.get('p')||q.get('promoter')||'').toLowerCase();
-    if(v)P.forEach(function(n){var k=n.toLowerCase().replace(/[^a-z0-9]/g,'');if(k===v.replace(/[^a-z0-9]/g,'')||k.indexOf(v.replace(/[^a-z0-9]/g,''))===0)ps.value=n;});}catch(e){}
+  // preselect from ?p=<slug> (each DJ's own link); old promoter links still work via ALIAS
+  try{var q=new URLSearchParams(location.search),v=(q.get('p')||q.get('promoter')||q.get('dj')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(v){v=ALIAS[v]||v;var hit=SLUG[v];if(!hit)P.forEach(function(n){if(!hit&&n.toLowerCase().replace(/[^a-z0-9]/g,'').indexOf(v)===0)hit=n;});if(hit)ps.value=hit;}}catch(e){}
   function e164(p){p=(p||'').replace(/[^\d+]/g,'');if(!p)return null;if(p[0]==='+')return p;if(p.indexOf('62')===0)return '+'+p;if(p[0]==='0')return '+62'+p.slice(1);if(p[0]==='8')return '+62'+p;return '+'+p;}
   var H={'Content-Type':'application/json','revision':'2024-10-15'},C='https://a.klaviyo.com/client/',K='?company_id=U2AHmv';
   function ev(profile){
@@ -170,7 +174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(name.length<2){m.textContent='Please add your name.';f.name.focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Please enter a valid email.';f.email.focus();return;}
     if(ph.replace(/\D/g,'').length<8){m.textContent='Please add your mobile number.';f.phone.focus();return;}
-    if(!f.promoter.value){m.textContent='Choose whose list you are on.';f.promoter.focus();return;}
+    if(!f.promoter.value){m.textContent='Choose your DJ.';f.promoter.focus();return;}
     if(!f.age.checked){m.textContent='The guestlist is 18+ only.';return;}
     if(!f.night.value){m.textContent='Please choose a night.';return;}
     var b=f.querySelector('button');b.disabled=true;b.textContent='Adding you…';
@@ -192,7 +196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       document.getElementById('glDoneNight').textContent=label;
       f.style.display='none';document.getElementById('glDone').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
     })
-    .catch(function(err){var c=err&&err.error;m.textContent=c==='rate'?'Too many sign-ups from this connection. Try again later.':c==='night'?'Please choose a night.':'Something went wrong. Please try again, or message us on WhatsApp.';b.disabled=false;b.textContent='Join the list';});
+    .catch(function(err){var c=err&&err.error;m.textContent=c==='rate'?'Too many sign-ups from this connection. Try again later.':c==='night'?'Please choose a night.':c==='ticketed'?'That night is ticketed. Get tickets on the event page.':'Something went wrong. Please try again, or message us on WhatsApp.';b.disabled=false;b.textContent='Join the list';});
   });
 })();
 </script>
