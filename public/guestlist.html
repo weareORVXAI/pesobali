@@ -116,7 +116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <select name="promoter" required id="glProm"></select>
     </label>
     <label class="chk"><input type="checkbox" name="age" required><span>I&rsquo;m 18 or over.</span></label>
-    <label class="chk"><input type="checkbox" name="news"><span>Email me PESO news and event releases. Optional.</span></label>
+    <label class="chk"><input type="checkbox" name="news" checked><span>Email me PESO news and event releases.</span></label>
     <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
     <button type="submit">Join the list</button>
     <p class="msg" id="glMsg" role="status" aria-live="polite"></p>
@@ -130,7 +130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div><b>Where</b>Jl. Buana Sari, Pecatu<br>Bingin, next to 7AM Bakers</div>
     <div><b>At the door</b>18+ with photo ID<br>Smart casual</div>
   </div>
-  <p class="small">Your details go to PESO and the DJ whose list you are on. We only email you news if you tick the box. <a href="/privacy">Privacy</a></p>
+  <p class="small">Your details go to PESO and the DJ whose list you are on. Untick the news box if you don&rsquo;t want our emails, and you can unsubscribe any time. <a href="/privacy">Privacy</a></p>
 </main>
 
 <script>
@@ -151,7 +151,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // each night shows its own lists: the DJ lineup on event nights, promoters otherwise
   var ps=document.getElementById('glProm');
   function fillProm(){var keep=ps.value,djs=NIGHTS[ns.value];P=djs?djs.concat(BASE):BASE;ps.innerHTML='';
-    var o0=document.createElement('option');o0.value='';o0.disabled=true;o0.selected=true;o0.textContent='Choose your DJ';ps.appendChild(o0);
+    var o0=document.createElement('option');o0.value='';o0.disabled=true;o0.selected=true;o0.textContent='Choose guestlist';ps.appendChild(o0);
     function grp(label,names){var g=label?document.createElement('optgroup'):ps;if(label){g.label=label;ps.appendChild(g);}
       names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;g.appendChild(o);});}
     if(djs){grp('DJs',djs);grp('Promoters',BASE);}else grp(null,BASE);
@@ -174,7 +174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(name.length<2){m.textContent='Please add your name.';f.name.focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Please enter a valid email.';f.email.focus();return;}
     if(ph.replace(/\D/g,'').length<8){m.textContent='Please add your mobile number.';f.phone.focus();return;}
-    if(!f.promoter.value){m.textContent='Choose your DJ.';f.promoter.focus();return;}
+    if(!f.promoter.value){m.textContent='Choose a guestlist.';f.promoter.focus();return;}
     if(!f.age.checked){m.textContent='The guestlist is 18+ only.';return;}
     if(!f.night.value){m.textContent='Please choose a night.';return;}
     var b=f.querySelector('button');b.disabled=true;b.textContent='Adding you…';
