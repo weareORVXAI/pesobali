@@ -179,7 +179,7 @@ tr.in td.n{color:var(--brass);}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
 
 
-  var PROMS=["It’s Blvke", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Conor", "Brad Watto", "Scotty Cal", "Ryan Crowe (Discrow)", "Kaiser"];
+  var PROMS=["BLKE", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Conor", "Brad Watto", "Scotty Cal", "Discrow", "Kaiser"];
   function setProms(list){list=(list||PROMS).concat(['Door']);var keep=$('aProm').value;$('aProm').innerHTML='';
     list.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p==='Door'?'Door / no list':p;$('aProm').appendChild(o);});
     if(list.indexOf(keep)>-1)$('aProm').value=keep;}
@@ -217,7 +217,7 @@ tr.in td.n{color:var(--brass);}
   function tab(t){$('listView').hidden=t!=='list';$('tallyView').hidden=t!=='tally';$('tabList').classList.toggle('on',t==='list');$('tabTally').classList.toggle('on',t==='tally');if(t==='tally')loadTally();}
   $('tabList').onclick=function(){tab('list');};$('tabTally').onclick=function(){tab('tally');};
 
-  var SLUGS={"It’s Blvke": "itsblvke", "Venuto": "venuto", "Teasy": "teasy", "Lukeybagus": "lukeybagus", "Clay Edger": "clayedger", "Colas": "colas", "3IZ": "3iz", "Fitzperc": "fitzperc", "Demian Muller": "demianmuller", "Captain Conor": "captainconor", "Brad Watto": "bradwatto", "Scotty Cal": "scottycal", "Ryan Crowe (Discrow)": "discrow", "Kaiser": "kaiser"};
+  var SLUGS={"BLKE": "blke", "Venuto": "venuto", "Teasy": "teasy", "Lukeybagus": "lukeybagus", "Clay Edger": "clayedger", "Colas": "colas", "3IZ": "3iz", "Fitzperc": "fitzperc", "Demian Muller": "demianmuller", "Captain Conor": "captainconor", "Brad Watto": "bradwatto", "Scotty Cal": "scottycal", "Discrow": "discrow", "Kaiser": "kaiser"};
   var li0=document.createElement('li');li0.innerHTML='<b>All DJs</b>: <code>pesobali.com/guestlist</code>';$('plinks').appendChild(li0);
   PROMS.forEach(function(p){
     var li=document.createElement('li');li.innerHTML='<b>'+p+'</b>: <code>pesobali.com/guestlist?p='+SLUGS[p]+'</code>';$('plinks').appendChild(li);});

@@ -7,7 +7,7 @@
 // Everything else is served from ./public.
 
 // The DJs and promoters whose guestlists run every night at PESO (spellings match the Christmas Eve poster).
-const PROMOTERS = ["It’s Blvke", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Conor", "Brad Watto", "Scotty Cal", "Ryan Crowe (Discrow)", "Kaiser"];
+const PROMOTERS = ["BLKE", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Conor", "Brad Watto", "Scotty Cal", "Discrow", "Kaiser"];
 const listFor = () => PROMOTERS;
 // Ticketed event nights are sold on Megatix, not through the guestlist.
 const TICKETED = ['2026-12-24', '2026-12-31'];
