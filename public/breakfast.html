@@ -443,7 +443,7 @@ body:has(.nyebar:not([hidden])) .pnav:not(.is-stuck){top:40px;}
 </head>
 <body>
 <div class="nyebar" id="nyebar" role="region" aria-label="New Year&rsquo;s Eve tickets">
-  <b>NYE at PESO</b><span class="nyebar__txt">31 December &middot; Early Bird tickets from IDR 450k</span>
+  <b>NYE at PESO</b><span class="nyebar__txt">31 December &middot; Tickets IDR 450k</span>
   <a class="nyebar__cta" href="https://megatix.co.id/events/peso-new-years-eve-2026" target="_blank" rel="noopener" data-nye="bar_tickets">Get tickets</a>
   <a class="nyebar__more" href="/new-years-eve" data-nye="bar_details">Details</a>
   <button class="nyebar__x" type="button" aria-label="Hide New Year&rsquo;s Eve banner">&times;</button>
@@ -701,13 +701,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="nyepop__in">
     <button class="nyepop__x" type="button" aria-label="Close">&times;</button>
     <p class="nyepop__eb">New Year&rsquo;s Eve at PESO &middot; 31 December</p>
-    <h2 id="nyepopH">Get NYE tickets 24 hours before everyone else</h2>
-    <p class="nyepop__p">Tickets are released in tiers. Join the list and get each new release 24 hours before it goes public.</p>
-    <form class="nyepop__form" id="nyepopForm" novalidate><input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required><input class="hp-nye" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Get early access</button></form>
+    <h2 id="nyepopH">New Year&rsquo;s Eve at PESO</h2>
+    <p class="nyepop__p">Tickets are IDR 450k with a free drink on arrival. Join the list for lineup news and what&rsquo;s next at PESO.</p>
+    <form class="nyepop__form" id="nyepopForm" novalidate><input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required><input class="hp-nye" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Keep me posted</button></form>
     <p class="nyepop__msg" id="nyepopMsg" aria-live="polite"></p>
     <p class="nyepop__legal">By signing up you agree to get emails from PESO. Unsubscribe any time.</p>
-    <div class="nyepop__now"><span>Ready now? Early Bird is on sale, from IDR 450k with a drink.</span>
-      <div class="nyepop__btns"><a class="nyepop__tix" href="https://megatix.co.id/events/peso-new-years-eve-2026" target="_blank" rel="noopener" data-nye="pop_tickets">Buy Early Bird</a><a class="nyepop__din" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search?date=2026-12-31&amp;party_size=2" target="_blank" rel="noopener" data-nye="pop_dinner">Book dinner, party included</a></div>
+    <div class="nyepop__now"><span>Ready now? Tickets are IDR 450k with a drink.</span>
+      <div class="nyepop__btns"><a class="nyepop__tix" href="https://megatix.co.id/events/peso-new-years-eve-2026" target="_blank" rel="noopener" data-nye="pop_tickets">Buy tickets</a><a class="nyepop__din" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search?date=2026-12-31&amp;party_size=2" target="_blank" rel="noopener" data-nye="pop_dinner">Book dinner</a></div>
     </div>
   </div>
 </div>
@@ -746,9 +746,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
     fetch('https://a.klaviyo.com/client/subscriptions/?company_id=U2AHmv',{method:'POST',headers:{'Content-Type':'application/json','revision':'2024-10-15'},
       body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'pesobali.com NYE early access pop-up',profile:{data:{type:'profile',attributes:{email:em,properties:{nye_2026_interest:true,nye_early_access:true}}}}},relationships:{list:{data:{type:'list',id:'WM9UUx'}}}}})})
-    .then(function(r){if(r.ok){m.textContent='You are on the list. Check your inbox and confirm your email so you do not miss the next release.';f.style.display='none';var o=get();o.joined=Date.now();set(o);dl('pop_subscribe');try{window.dispatchEvent(new CustomEvent('peso:signup',{detail:{source:'NYE early access pop-up'}}));}catch(e){}}
-      else{m.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Get early access';}})
-    .catch(function(){m.textContent='Could not connect. Please try again.';b.disabled=false;b.textContent='Get early access';});});
+    .then(function(r){if(r.ok){m.textContent='You are on the list. Check your inbox and confirm your email so you do not miss what&rsquo;s next.';f.style.display='none';var o=get();o.joined=Date.now();set(o);dl('pop_subscribe');try{window.dispatchEvent(new CustomEvent('peso:signup',{detail:{source:'NYE early access pop-up'}}));}catch(e){}}
+      else{m.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Keep me posted';}})
+    .catch(function(){m.textContent='Could not connect. Please try again.';b.disabled=false;b.textContent='Keep me posted';});});
 })();
 </script>
 <!-- End PESO NYE promo -->
