@@ -166,10 +166,36 @@ async function csv(env, url) {
   });
 }
 
+// Video files: static assets don't answer byte-range requests, and iPhone Safari won't play a video without them.
+async function video(request, env) {
+  const plain = new Request(new URL(request.url).toString(), { method: 'GET' });
+  const res = await env.ASSETS.fetch(plain);
+  if (!res.ok) return res;
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  const h = new Headers();
+  h.set('Content-Type', res.headers.get('Content-Type') || 'video/mp4');
+  h.set('Accept-Ranges', 'bytes');
+  h.set('Cache-Control', 'public, max-age=604800');
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
+  if (!m || (m[1] === '' && m[2] === '')) {
+    h.set('Content-Length', String(size));
+    return new Response(request.method === 'HEAD' ? null : buf, { status: 200, headers: h });
+  }
+  let start, end;
+  if (m[1] === '') { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+  else { start = Number(m[1]); end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (start > end || start >= size) { h.set('Content-Range', 'bytes */' + size); return new Response(null, { status: 416, headers: h }); }
+  h.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+  h.set('Content-Length', String(end - start + 1));
+  return new Response(request.method === 'HEAD' ? null : buf.slice(start, end + 1), { status: 206, headers: h });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
+    if (p.startsWith('/v/') && p.endsWith('.mp4') && (request.method === 'GET' || request.method === 'HEAD')) return video(request, env);
     if (p === '/api/guestlist' && request.method === 'POST') return signup(request, env);
     if (p.startsWith('/api/door/')) {
       if (!(await doorOK(request, env, url))) return json({ ok: false, error: 'unauthorised' }, 401);
