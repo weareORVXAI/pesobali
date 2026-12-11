@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PESO Bali · Spanish tapas, Mediterranean soul · Bingin, Uluwatu</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/v/v-grill.jpg">
+<style>
+:root{--black:#0c0a08;--black-2:#14110d;--black-3:#1b1712;--ivory:#f4ecdf;--brass:#c69a4e;--brass-bright:#e0b666;--stone:#b9ad9b;--line:rgba(198,154,78,.18);
+--fd:"Lora",Georgia,serif;--fb:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--ease:cubic-bezier(.16,.8,.24,1);--pad:clamp(1.4rem,5vw,4rem);--max:1320px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black);scroll-behavior:smooth}
+body{background:var(--black);color:var(--ivory);font-family:var(--fb);font-weight:300;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,video{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:500 .6rem/1 var(--fb);letter-spacing:.34em;text-transform:uppercase;color:var(--brass-bright)}
+.h2{font-family:var(--fd);font-weight:400;font-size:clamp(1.4rem,2.4vw,1.95rem);line-height:1.25}
+.h2 em,.h1 em{font-style:italic;color:var(--brass-bright)}
+.body{color:var(--stone);font-size:.88rem;line-height:1.85;max-width:44ch}
+.link{font:500 .6rem/1 var(--fb);letter-spacing:.26em;text-transform:uppercase;color:var(--brass-bright);text-decoration:none;border-bottom:1px solid rgba(224,182,102,.35);padding-bottom:.35rem;transition:color .3s,border-color .3s}
+.link:hover{color:var(--ivory);border-color:var(--ivory)}
+.btn{display:inline-block;text-decoration:none;font:500 .62rem/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;padding:.95rem 1.6rem;border-radius:999px;background:var(--brass);color:var(--black);transition:background .3s,color .3s}
+.btn:hover{background:var(--brass-bright)}
+.btn--ghost{background:transparent;color:var(--ivory);border:1px solid rgba(244,236,223,.4)}
+.btn--ghost:hover{background:rgba(244,236,223,.08)}
+
+/* media frames: always filled, never letterboxed */
+.vf{position:relative;overflow:hidden;background:var(--black-2)}
+.vf>img,.vf>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf>video{opacity:0;transition:opacity .8s var(--ease)}
+.vf>video.on{opacity:1}
+
+/* NAV */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:1.2rem var(--pad)}
+.nav__brand{font-family:var(--fd);font-size:1.15rem;letter-spacing:.34em;text-decoration:none}
+.nav__links{display:none;gap:1.8rem;list-style:none}
+.nav__links a{font:500 .6rem/1 var(--fb);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:rgba(244,236,223,.85)}
+.nav__links a:hover{color:var(--brass-bright)}
+.nav__r{display:flex;align-items:center;gap:.8rem}
+.ig{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,236,223,.4);color:var(--ivory);transition:background .3s,color .3s,border-color .3s}
+.ig:hover{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
+.nav .btn{padding:.72rem 1.1rem;font-size:.58rem}
+@media(min-width:1000px){.nav__links{display:flex}}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;display:grid;grid-template-columns:1fr}
+.hero .vf{height:100%}
+.hero .vf:nth-child(n+2){display:none}
+.hero__scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,10,8,.6) 0%,rgba(12,10,8,0) 25%,rgba(12,10,8,.1) 50%,rgba(12,10,8,.88) 100%)}
+.hero__txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--pad) calc(3.2rem + env(safe-area-inset-bottom));text-shadow:0 1px 16px rgba(0,0,0,.5)}
+.h1{font-family:var(--fd);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.15;margin:1rem 0 .9rem;max-width:16ch}
+.hero__txt p{max-width:36ch;color:rgba(244,236,223,.82);font-size:.88rem;line-height:1.75}
+.hero__ctas{margin-top:1.5rem;display:flex;gap:.6rem;flex-wrap:wrap}
+@media(min-width:900px){
+  .hero{grid-template-columns:repeat(3,1fr)}
+  .hero .vf:nth-child(n+2){display:block}
+  .hero .vf+.vf{border-left:1px solid var(--black)}
+  .hero__txt{text-align:center;display:flex;flex-direction:column;align-items:center;padding-bottom:4.5rem}
+  .h1{max-width:none}
+}
+
+/* INFO STRIP */
+.info{border-bottom:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:1fr;gap:0}
+.info__i{padding:1.3rem 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.info__i:first-child{border-top:0}
+.info__i b{display:block;font:500 .58rem/1 var(--fb);letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin-bottom:.5rem}
+.info__i span{font-size:.86rem;color:var(--ivory)}
+@media(min-width:900px){.info .wrap{grid-template-columns:repeat(3,1fr)}.info__i{border-top:0;padding:1.6rem 2rem}.info__i+.info__i{border-left:1px solid var(--line)}.info__i:first-child{padding-left:0}}
+
+/* INTRO */
+.intro{padding:clamp(4.5rem,10vw,8rem) var(--pad);text-align:center}
+.intro .h2{font-style:italic;max-width:28ch;margin:1.2rem auto 0}
+
+/* LEVELS */
+.level{display:grid;grid-template-columns:1fr;gap:1.6rem;padding:0 var(--pad) clamp(4rem,9vw,7rem);max-width:var(--max);margin:0 auto}
+.level__media{aspect-ratio:4/5;border-radius:3px;width:100%}
+.level__n{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.1rem}
+.level__n i{font-family:var(--fd);font-style:italic;font-size:1.05rem;color:var(--brass-bright)}
+.level .h2{margin-bottom:1rem}
+.level .body+.body{margin-top:.8rem}
+.level .link{display:inline-block;margin-top:1.6rem}
+@media(min-width:900px){
+  .level{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(3rem,7vw,7rem);align-items:center}
+  .level__media{max-width:560px;justify-self:end}
+  .level--flip .level__media{order:2;justify-self:start}
+  .level--flip .level__txt{justify-self:end}
+}
+.rooftop{max-width:var(--max);margin:0 auto clamp(4rem,9vw,7rem);padding:0 var(--pad)}
+.rooftop div{border:1px solid var(--line);border-radius:3px;padding:1.4rem 1.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between}
+.rooftop p{font-size:.86rem;color:var(--stone)}
+
+/* CAROUSEL */
+.car{position:relative}
+.car__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.car__track::-webkit-scrollbar{display:none}
+.car__slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.car__slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car__btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(244,236,223,.5);background:rgba(12,10,8,.45);color:var(--ivory);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2}
+.car__btn--p{left:.8rem}.car__btn--n{right:.8rem}
+.car__dots{position:absolute;bottom:.9rem;left:0;right:0;display:flex;justify-content:center;gap:.45rem;z-index:2}
+.car__dots button{width:6px;height:6px;border-radius:50%;border:0;background:rgba(244,236,223,.45);padding:0;cursor:pointer}
+.car__dots button.on{background:var(--ivory)}
+
+/* ROWS */
+.sec{padding:clamp(4rem,9vw,7rem) 0;border-top:1px solid var(--line)}
+.sec__head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2rem}
+.sec__head .eyebrow{margin-bottom:.9rem}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:70%;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad)}
+.row::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start}
+.card .vf{aspect-ratio:9/16;border-radius:3px}
+.card figcaption{padding-top:.8rem;font-family:var(--fd);font-size:.95rem}
+.card figcaption small{display:block;font:300 .74rem/1.55 var(--fb);color:var(--stone);margin-top:.15rem}
+@media(min-width:900px){.row{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;max-width:var(--max);margin:0 auto}}
+.note{max-width:var(--max);margin:2rem auto 0;padding:0 var(--pad);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.note p{font-size:.86rem;color:var(--stone)}
+
+/* WHAT'S ON */
+.events{display:grid;grid-template-columns:1fr;gap:2.2rem}
+.ev .vf{aspect-ratio:4/5;border-radius:3px;margin-bottom:1.1rem}
+.ev .eyebrow{color:var(--brass);margin-bottom:.7rem}
+.ev h3{font-family:var(--fd);font-weight:400;font-size:1.15rem;margin-bottom:.5rem}
+.ev p{font-size:.84rem;color:var(--stone);line-height:1.75}
+.ev .link{display:inline-block;margin-top:1rem}
+@media(min-width:900px){.events{grid-template-columns:repeat(3,1fr);gap:2rem}}
+
+/* PRIVATE */
+.priv{display:grid;grid-template-columns:1fr;background:var(--black-2)}
+.priv .vf{aspect-ratio:4/5}
+.priv__txt{padding:clamp(3rem,7vw,6rem) var(--pad)}
+.priv__txt .h2{margin:1rem 0}
+.priv__ctas{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
+@media(min-width:900px){.priv{grid-template-columns:1fr 1fr}.priv .vf{aspect-ratio:auto;min-height:620px}.priv__txt{align-self:center;max-width:620px}}
+
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.gal .vf{aspect-ratio:4/5;border-radius:2px}
+@media(min-width:900px){.gal{grid-template-columns:repeat(4,1fr);gap:.8rem}}
+
+/* VISIT */
+.visit{border-top:1px solid var(--line);padding:clamp(4rem,9vw,6rem) 0 calc(7rem + env(safe-area-inset-bottom))}
+.visit__grid{display:grid;grid-template-columns:1fr;gap:2.2rem;text-align:center}
+.visit__grid b{display:block;font:500 .58rem/1 var(--fb);letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin-bottom:.8rem}
+.visit__grid p{font-family:var(--fd);font-size:1.05rem;line-height:1.5}
+.visit__grid small{display:block;font-size:.8rem;color:var(--stone);margin:.3rem 0 1rem}
+.visit__ig{display:flex;justify-content:center;margin-top:3rem;gap:.7rem;align-items:center;font:500 .6rem/1 var(--fb);letter-spacing:.26em;text-transform:uppercase;color:var(--brass-bright);text-decoration:none}
+@media(min-width:900px){.visit__grid{grid-template-columns:repeat(3,1fr)}}
+
+/* sticky booking bar on phones */
+.mbook{position:fixed;left:.8rem;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:30;display:flex;gap:.5rem;transform:translateY(160%);transition:transform .5s var(--ease)}
+.mbook.show{transform:none}
+.mbook a{flex:1;text-align:center;padding:1rem .5rem;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+@media(min-width:900px){.mbook{display:none}}
+.testbar{text-align:center;background:var(--black-2);border-bottom:1px solid var(--line);font:500 .58rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--stone);padding:.45rem .9rem}
+@media (prefers-reduced-motion:reduce){.vf>video{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="testbar">Preview · hidden from Google</div>
+
+<header class="hero">
+  <div class="vf"><img src="/v/v-grill.jpg" alt="Wagyu over the coals at PESO"><video data-src="/v/v-grill.mp4" muted playsinline loop preload="none"></video></div>
+  <div class="vf"><img src="/v/v-chicken.jpg" alt="Coal-grilled half chicken plated at PESO" loading="lazy"><video data-src="/v/v-chicken.mp4" muted playsinline loop preload="none"></video></div>
+  <div class="vf"><img src="/v/v-bar.jpg" alt="Cocktails carried through the courtyard at PESO" loading="lazy"><video data-src="/v/v-bar.mp4" muted playsinline loop preload="none"></video></div>
+  <div class="hero__scrim"></div>
+  <nav class="nav" aria-label="Main">
+    <a class="nav__brand" href="/">PESO</a>
+    <ul class="nav__links"><li><a href="/menu">Menu</a></li><li><a href="#levels">Spaces</a></li><li><a href="/whats-on">What’s on</a></li><li><a href="/private-events">Private events</a></li></ul>
+    <div class="nav__r">
+      <a class="ig" href="https://www.instagram.com/peso_bali/" target="_blank" rel="noopener" aria-label="PESO on Instagram"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="btn" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a>
+    </div>
+  </nav>
+  <div class="hero__txt">
+    <div class="eyebrow">Bingin &middot; Uluwatu</div>
+    <h1 class="h1">Spanish tapas, <em>Mediterranean soul.</em></h1>
+    <p>Papuan prawns, half chickens and Wagyu over the coals, Basque cheesecake to finish.</p>
+    <div class="hero__ctas"><a class="btn" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a><a class="btn btn--ghost" href="/menu">View the menu</a></div>
+  </div>
+</header>
+
+<section class="info" aria-label="Visit">
+  <div class="wrap">
+    <div class="info__i"><div><b>Find us</b><span>Jl. Buana Sari, Pecatu</span></div><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=54P8%2BMPG%2C+Jl.+Buana+Sari%2C+Pecatu%2C+Kec.+Kuta+Sel.%2C+Kabupaten+Badung%2C+Bali+80361" target="_blank" rel="noopener">Directions</a></div>
+    <div class="info__i"><div><b>Tables</b><span>Walk-ins welcome</span></div><a class="link" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book</a></div>
+    <div class="info__i"><div><b>Groups</b><span>Private hire and long tables</span></div><a class="link" href="https://wa.me/6285295225780?text=Hi%20PESO%2C%20" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="eyebrow">Three floors in Bingin</div>
+  <h2 class="h2">The Courtyard on the ground floor, The Cocktail Lounge upstairs, and The Kitchen hidden away.</h2>
+</section>
+
+<div id="levels">
+  <section class="level">
+    <div class="level__media vf"><img src="/v/v-courtyard.jpg" alt="Guests at dinner in the PESO courtyard" loading="lazy"><video data-src="/v/v-courtyard.mp4" muted playsinline loop preload="none"></video></div>
+    <div class="level__txt">
+      <div class="level__n"><i>01</i><span class="eyebrow">Ground floor</span></div>
+      <h2 class="h2">The Courtyard</h2>
+      <p class="body">Brick on three sides, palms overhead and the sky above. Rattan chairs, candles on dark timber, and the wood fire going until late.</p>
+      <p class="body">Tapas, oysters from the raw bar, and plates from the coals for the middle of the table. The jazz trio plays here on Thursdays.</p>
+      <a class="link" href="/tapas-courtyard">The Courtyard</a>
+    </div>
+  </section>
+
+  <section class="level level--flip">
+    <div class="level__media vf"><img src="/v/v-lounge.jpg" alt="Copper disco balls above The Cocktail Lounge at PESO" loading="lazy"><video data-src="/v/v-lounge.mp4" muted playsinline loop preload="none"></video></div>
+    <div class="level__txt">
+      <div class="level__n"><i>02</i><span class="eyebrow">Upstairs</span></div>
+      <h2 class="h2">The Cocktail Lounge</h2>
+      <p class="body">Opens upstairs at 5pm under copper disco balls: happy hour until 7pm, signatures after that, DJs once dinner is done.</p>
+      <a class="link" href="/cocktail-lounge">The Cocktail Lounge</a>
+    </div>
+  </section>
+
+  <section class="level">
+    <div class="level__media car" data-car aria-roledescription="carousel" aria-label="The Kitchen photos">
+      <div class="car__track">
+        <div class="car__slide"><img src="/v/k-bar.jpg" alt="The bar inside The Kitchen, hung with pots and ladles" loading="lazy"></div>
+        <div class="car__slide"><img src="/v/k-dj.jpg" alt="Guests at the DJ booth under hanging utensils in The Kitchen" loading="lazy"></div>
+        <div class="car__slide"><img src="/v/k-team.jpg" alt="The PESO bar team in The Kitchen" loading="lazy"></div>
+        <div class="car__slide"><img src="/peso-night-044.jpg" alt="The bar inside The Kitchen speakeasy at PESO" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="level__txt">
+      <div class="level__n"><i>03</i><span class="eyebrow">Upstairs and hidden</span></div>
+      <h2 class="h2">The Kitchen</h2>
+      <p class="body">The speakeasy, a red-lit room hung with pots and ladles, pouring seven cocktails built the way a chef builds a plate.</p>
+      <a class="link" href="/the-kitchen">The Kitchen</a>
+    </div>
+  </section>
+</div>
+
+<div class="rooftop"><div><span class="eyebrow">PESO Rooftop</span><p>Opening soon. Follow @peso_bali for the date.</p></div></div>
+
+<section class="sec">
+  <div class="wrap sec__head"><div><div class="eyebrow">The menu</div><h2 class="h2">Over the coals</h2></div><a class="link" href="/menu">Full menu</a></div>
+  <div class="row">
+    <figure class="card"><div class="vf"><img src="/v/v-fire-poster.jpg" alt="Flames rising off the PESO grill" loading="lazy"><video data-src="/v/v-fire.mp4" muted playsinline loop preload="none"></video></div><figcaption>The wood fire<small>Going until late</small></figcaption></figure>
+    <figure class="card"><div class="vf"><img src="/v/v-sauce.jpg" alt="Sauce spooned over Wagyu" loading="lazy"><video data-src="/v/v-sauce.mp4" muted playsinline loop preload="none"></video></div><figcaption>Wagyu<small>Over the coals</small></figcaption></figure>
+    <figure class="card"><div class="vf"><img src="/food-oysters.jpg" alt="Freshly shucked oysters from the raw bar at PESO" loading="lazy"></div><figcaption>The raw bar<small>Oysters, freshly shucked</small></figcaption></figure>
+    <figure class="card"><div class="vf"><img src="/v/v-steak.jpg" alt="Grilled steak plated at PESO" loading="lazy"><video data-src="/v/v-steak.mp4" muted playsinline loop preload="none"></video></div><figcaption>For the table<small>Plated to share</small></figcaption></figure>
+  </div>
+  <div class="note"><p>Set menus for the table from IDR 300k a head.</p><a class="btn btn--ghost" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head"><div><div class="eyebrow">What’s on</div><h2 class="h2">This week and this month</h2></div><a class="link" href="/whats-on">The full calendar</a></div>
+    <div class="events">
+      <article class="ev"><div class="vf"><img src="/v/v-bass.jpg" alt="The double bass at Jazz Night" loading="lazy"><video data-src="/v/v-bass.mp4" muted playsinline loop preload="none"></video></div><div class="eyebrow">Thursdays &middot; 6pm to 9pm</div><h3>Jazz Night</h3><p>A live trio in the courtyard, with dinner from the wood fire.</p><a class="link" href="/jazz-night">Book Thursday</a></article>
+      <article class="ev"><div class="vf"><img src="/peso-night-087.jpg" alt="A Friday night upstairs at PESO" loading="lazy" style="object-position:60% 50%"></div><div class="eyebrow">Every Friday</div><h3>PESO Fridays</h3><p>IDR 100k cocktails until 9pm, then DJs.</p><a class="link" href="/peso-fridays">Friday nights</a></article>
+      <article class="ev"><div class="vf"><img src="/peso-night-085.jpg" alt="A DJ playing at PESO" loading="lazy" style="object-position:50% 40%"></div><div class="eyebrow">Thursday 31 December &middot; 18+</div><h3>New Year’s Eve</h3><p>Dinner first, then DJs until the year turns.</p><a class="link" href="/new-years-eve">Tickets and dinner</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="priv">
+  <div class="vf"><img src="/dine-long-table.jpg" alt="A long table of guests at dinner at PESO, Bingin" loading="lazy"></div>
+  <div class="priv__txt">
+    <div class="eyebrow">Private dining and events</div>
+    <h2 class="h2">Long tables and whole floors</h2>
+    <p class="body">Birthday dinners, wedding welcome dinners, team nights and full venue hire. Set menus from IDR 300k a head, or a three or five course degustation with wine pairings.</p>
+    <p class="body" style="margin-top:.8rem">Tell us the date and the numbers and we will suggest the space.</p>
+    <div class="priv__ctas"><a class="btn" href="https://wa.me/6285295225780?text=Hi%20PESO%2C%20I%27d%20like%20to%20ask%20about%20a%20private%20event" target="_blank" rel="noopener">Enquire on WhatsApp</a><a class="btn btn--ghost" href="/private-events">Private events</a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head"><div><div class="eyebrow">@peso_bali</div><h2 class="h2">A night at PESO</h2></div><a class="link" href="https://www.instagram.com/peso_bali/" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="gal">
+      <div class="vf"><img src="/food-steak-apron-t.jpg" alt="Wagyu plated and carried out of the PESO kitchen" loading="lazy"></div>
+      <div class="vf"><img src="/v/v-cheers2.jpg" alt="A couple toasting with red wine in the courtyard" loading="lazy"><video data-src="/v/v-cheers2.mp4" muted playsinline loop preload="none"></video></div>
+      <div class="vf"><img src="/dine-group-table-t.jpg" alt="A full table at dinner in the PESO courtyard" loading="lazy"></div>
+      <div class="vf"><img src="/food-sharing-t.jpg" alt="Plates being shared across a table at PESO" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div class="visit__grid">
+      <div><b>Find us</b><p>Jl. Buana Sari, Pecatu</p><small>Bingin, next to 7AM Bakers</small><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=54P8%2BMPG%2C+Jl.+Buana+Sari%2C+Pecatu%2C+Kec.+Kuta+Sel.%2C+Kabupaten+Badung%2C+Bali+80361" target="_blank" rel="noopener">Directions</a></div>
+      <div><b>Book</b><p>Walk-ins welcome</p><small>Cocktail Lounge from 5pm</small><a class="link" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a></div>
+      <div><b>Groups and events</b><p>Long tables and whole floors</p><small>Tell us the date and the numbers</small><a class="link" href="https://wa.me/6285295225780?text=Hi%20PESO%2C%20" target="_blank" rel="noopener">WhatsApp us</a></div>
+    </div>
+    <a class="visit__ig" href="https://www.instagram.com/peso_bali/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>@peso_bali</a>
+  </div>
+</section>
+
+<div class="mbook" id="mbook"><a class="btn" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener">Book a table</a><a class="btn btn--ghost" style="background:rgba(12,10,8,.85)" href="/menu">Menu</a></div>
+
+<script>
+(function(){
+  // carousels: swipe on phones, arrows and dots everywhere
+  [].forEach.call(document.querySelectorAll('[data-car]'), function(c){
+    var t=c.querySelector('.car__track'), s=t.children, n=s.length;
+    var p=document.createElement('button'), x=document.createElement('button'), d=document.createElement('div');
+    p.className='car__btn car__btn--p'; p.setAttribute('aria-label','Previous photo'); p.innerHTML='&#8249;';
+    x.className='car__btn car__btn--n'; x.setAttribute('aria-label','Next photo'); x.innerHTML='&#8250;';
+    d.className='car__dots';
+    for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label','Photo '+(i+1));b.onclick=function(){go(i)};d.appendChild(b)})(i)}
+    c.appendChild(p);c.appendChild(x);c.appendChild(d);
+    function cur(){return Math.round(t.scrollLeft/t.clientWidth)}
+    function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
+    function mark(){var k=cur();[].forEach.call(d.children,function(b,j){b.classList.toggle('on',j===k)})}
+    p.onclick=function(){go(cur()-1)}; x.onclick=function(){go(cur()+1)};
+    t.addEventListener('scroll',function(){clearTimeout(t._m);t._m=setTimeout(mark,60)},{passive:true}); mark();
+  });
+
+  // phone booking bar appears after the hero
+  var mb=document.getElementById('mbook'), hero=document.querySelector('.hero');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){mb.classList.toggle('show',!e[0].isIntersecting)},{threshold:0.05}).observe(hero)}
+
+  // videos: load and play only while on screen
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function shown(el){return el.offsetParent!==null && getComputedStyle(el).display!=='none'}
+  function play(v){ if(!v.src){v.src=v.dataset.src;v.load()} var q=v.play(); if(q&&q.catch)q.catch(function(){}); if(!v._b){v._b=1;v.addEventListener('playing',function(){v.classList.add('on')})} }
+  var vids=[].slice.call(document.querySelectorAll('video[data-src]'));
+  if(!('IntersectionObserver' in window)){vids.forEach(function(v){if(shown(v.parentNode))play(v)});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target; if(!shown(v.parentNode))return; if(e.isIntersecting)play(v); else if(v.src)v.pause()})},{rootMargin:'200px 0px',threshold:0.01});
+  vids.forEach(function(v){io.observe(v)});
+})();
+</script>
+</body>
+</html>
