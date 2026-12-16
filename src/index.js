@@ -7,11 +7,19 @@
 // Everything else is served from ./public.
 
 // The DJs and promoters whose guestlists run every night at PESO (spellings match the Christmas Eve poster).
-const PROMOTERS = ["BLKE", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Conor", "Brad Watto", "Scotty Cal", "Discrow", "Kaiser"];
+const PROMOTERS = ["It’s Blvke", "Venuto", "Teasy", "Lukeybagus", "Clay Edger", "Colas", "3IZ", "Fitzperc", "Demian Muller", "Captain Connor", "Brad Watts", "Scotty Cal", "Discrow", "Kaiser Waldon"];
+// Older spellings still accepted, and renamed in stored guests the first time the door list is opened.
+const RENAMED = {"BLKE": "It’s Blvke", "Brad Watto": "Brad Watts", "Captain Conor": "Captain Connor", "Kaiser": "Kaiser Waldon"};
+let renamedDone = false;
+async function renameOld(env) {
+  if (renamedDone) return;
+  for (const [o, n] of Object.entries(RENAMED)) await env.DB.prepare('UPDATE guests SET promoter=? WHERE promoter=?').bind(n, o).run();
+  renamedDone = true;
+}
 const listFor = () => PROMOTERS;
 // Ticketed event nights are sold on Megatix, not through the guestlist.
 const TICKETED = ['2026-12-24', '2026-12-31'];
-const pick = (night, v) => listFor(night).find((p) => p.toLowerCase() === String(v || '').toLowerCase());
+const pick = (night, v) => { const k = Object.keys(RENAMED).find((o) => o.toLowerCase() === String(v || '').toLowerCase()); const want = (k ? RENAMED[k] : String(v || '')).toLowerCase(); return listFor(night).find((p) => p.toLowerCase() === want); };
 const HOSTS = ['pesobali.com', 'www.pesobali.com'];
 
 const json = (data, status = 200) =>
@@ -80,6 +88,7 @@ async function signup(request, env) {
 
 async function list(env, url) {
   const night = isDate(url.searchParams.get('night')) ? url.searchParams.get('night') : baliToday();
+  await renameOld(env);
   const { results } = await env.DB.prepare(
     'SELECT id, name, email, phone, promoter, source, arrived, arrived_at, created_at FROM guests WHERE night=? ORDER BY promoter COLLATE NOCASE, name COLLATE NOCASE'
   ).bind(night).all();
@@ -134,6 +143,7 @@ function range(url) {
 
 async function tally(env, url) {
   const [from, to] = range(url);
+  await renameOld(env);
   const { results } = await env.DB.prepare(
     'SELECT promoter, COUNT(*) AS signed_up, SUM(arrived) AS arrived FROM guests WHERE night BETWEEN ? AND ? GROUP BY promoter ORDER BY arrived DESC, signed_up DESC'
   ).bind(from, to).all();
@@ -145,6 +155,7 @@ async function tally(env, url) {
 
 async function csv(env, url) {
   const [from, to] = range(url);
+  await renameOld(env);
   const { results } = await env.DB.prepare(
     'SELECT night, promoter, name, phone, email, source, arrived, arrived_at, created_at, news FROM guests WHERE night BETWEEN ? AND ? ORDER BY night, promoter, name'
   ).bind(from, to).all();
