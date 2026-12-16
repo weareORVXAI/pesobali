@@ -195,6 +195,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
+    if (p === '/breakfast' || p === '/breakfast/' || p === '/breakfast.html') return Response.redirect(url.origin + '/menu', 301);
     if (p.startsWith('/v/') && p.endsWith('.mp4') && (request.method === 'GET' || request.method === 'HEAD')) return video(request, env);
     if (p === '/api/guestlist' && request.method === 'POST') return signup(request, env);
     if (p.startsWith('/api/door/')) {
