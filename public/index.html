@@ -199,6 +199,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .name-row{flex-direction:column;}
     .nav{padding:1.2rem 1.4rem;}
   }
+.hero__bg{background-image:url("/v/hero-fire-port.jpg")!important;background-position:center!important;transform:none!important}
+@media (min-aspect-ratio:1/1){.hero__bg{background-image:url("/v/hero-fire-land.jpg")!important}}
+.hero__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.hero__vid.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero__vid{display:none}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -542,7 +547,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- HERO -->
 <header class="hero">
-  <div class="hero__bg"></div>
+  <div class="hero__bg"><video class="hero__vid" id="heroVid" muted playsinline loop preload="none" aria-hidden="true"></video></div>
   <div class="hero__scrim"></div>
   <nav class="pnav" id="pnav" aria-label="Main">
   <a class="pnav__brand" href="/">PESO</a>
@@ -1007,6 +1012,20 @@ document.addEventListener('click',function(e){
   else if(/^\/menu(#|$)|^\/breakfast(#|$)/.test(h)) ev='menu_click';
   if(ev) gtag('event',ev,{page_path:p,link_url:a.href});
 },true);
+</script>
+<script>
+(function(){
+  var v=document.getElementById('heroVid'); if(!v) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cur='';
+  function pick(){
+    var k=(innerWidth>=innerHeight)?'land':'port'; if(k===cur) return; cur=k;
+    v.classList.remove('on'); v.poster='/v/hero-fire-'+k+'.jpg'; v.src='/v/hero-fire-'+k+'.mp4'; v.load();
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  v.addEventListener('playing',function(){v.classList.add('on')});
+  pick(); var t; addEventListener('resize',function(){clearTimeout(t);t=setTimeout(pick,250)});
+})();
 </script>
 </body>
 </html>
