@@ -8,6 +8,7 @@ Three posts a week (Monday, Wednesday, Friday). Take the first topic below that 
 - No breakfast, lunch or coffee-morning copy about PESO. PESO is open daily **5pm to late**.
 - Use the entity line word for word once per post: **a tapas courtyard and cocktail lounge in Bingin, Uluwatu**.
 - Address: Jl. Buana Sari, Pecatu, Bingin, Uluwatu, Bali 80361. Instagram @peso_bali. WhatsApp +62 852 9522 5780.
+- Hours: courtyard restaurant daily from 5pm; **Cocktail Lounge and The Kitchen Thursday to Sunday only** (since 20 Dec 2026). Never say the lounge is open daily.
 - Spaces: The Courtyard (ground floor, dinner), the Cocktail Lounge (upstairs; call it the Disco Lounge only for disco events), The Kitchen (speakeasy), PESO Rooftop (opened Christmas Eve 2026).
 - Regular nights: happy hour daily 5 to 7pm; jazz Thursdays 6 to 9pm; PESO Fridays; live bands Friday and Saturday. Check `public/whats-on.html` before stating any night, it is the source of truth.
 - Prices only from `public/menu.html` (IDR thousands, plus 10% tax and 7% service). Never invent a dish or price.

@@ -256,7 +256,7 @@ def build():
 <article class="jr">
 %s
 %s
-<div class="jr-cta"><h2>Book a table at PESO</h2><p>Spanish tapas and plates from the wood fire in the courtyard, cocktails upstairs. Open daily from 5pm in Bingin, Uluwatu.</p>
+<div class="jr-cta"><h2>Book a table at PESO</h2><p>Spanish tapas and plates from the wood fire in the courtyard, daily from 5pm. Cocktails upstairs Thursday to Sunday. Bingin, Uluwatu.</p>
 <a class="jr-btn" href="https://www.sevenrooms.com/explore/pesobali/reservations/create/search" target="_blank" rel="noopener" data-ev="book_click">Book a table</a><a class="jr-btn jr-btn--ghost" href="/menu">See the menu</a></div>
 <p class="jr-by">Written by the team at PESO, a Spanish tapas and Mediterranean restaurant and cocktail lounge on Jl. Buana Sari in Bingin, Uluwatu. Last checked %s. Details change, so check times and prices before you go.</p>
 </article>

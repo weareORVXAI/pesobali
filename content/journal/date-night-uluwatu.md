@@ -38,9 +38,9 @@ Seven o'clock gives you time to get from the cliff to the table without rushing,
 
 ### PESO, Bingin
 
-A tapas courtyard and cocktail lounge in Bingin, Uluwatu. Dinner is in the courtyard: Spanish tapas, oysters shucked or wood-fired, and fish and Wagyu from the fire. Order a few small plates to share (pan con tomate, the Gilda, patatas bravas), then one thing from the fire between you, such as the Westholme Wagyu striploin or the grilled Papuan prawns. Finish with the Basque cheesecake. After dinner, go upstairs to the Cocktail Lounge or find The Kitchen, the speakeasy behind it.
+A tapas courtyard and cocktail lounge in Bingin, Uluwatu. Dinner is in the courtyard: Spanish tapas, oysters shucked or wood-fired, and fish and Wagyu from the fire. Order a few small plates to share (pan con tomate, the Gilda, patatas bravas), then one thing from the fire between you, such as the Westholme Wagyu striploin or the grilled Papuan prawns. Finish with the Basque cheesecake. From Thursday to Sunday, go upstairs after dinner to the Cocktail Lounge or find The Kitchen, the speakeasy behind it.
 
-- **Open:** daily from 5pm to late
+- **Open:** daily from 5pm to late; Cocktail Lounge and The Kitchen Thursday to Sunday
 - **Spend for two:** roughly IDR 1.5 to 2 million with a bottle of wine, plus tax and service
 - **Book:** [reserve a table](https://www.sevenrooms.com/explore/pesobali/reservations/create/search)
 
@@ -50,7 +50,7 @@ Uluwatu's established date-night list includes cliffside fine dining at the big 
 
 ## Step 4: end the night well
 
-The best date nights in Uluwatu do not end at a beach club. Move upstairs, order something stirred, and stay. If it is a Thursday, PESO has live jazz from 6pm to 9pm, which is the easiest date night on the Bukit to plan: dinner and music in one booking.
+The best date nights in Uluwatu do not end at a beach club. From Thursday to Sunday, move upstairs, order something stirred, and stay. If it is a Thursday, PESO has live jazz from 6pm to 9pm, which is the easiest date night on the Bukit to plan: dinner and music in one booking.
 
 ## Date night ideas in Uluwatu by budget
 
@@ -63,7 +63,7 @@ The best date nights in Uluwatu do not end at a beach club. Move upstairs, order
 
 ## FAQ
 Q: Where is the best place for date night in Uluwatu?
-A: For sunset, the west-facing cliffs around Bingin and Uluwatu. For dinner you can linger over, choose a restaurant with a bar to move to after, such as PESO in Bingin, a tapas courtyard with a cocktail lounge upstairs, open daily from 5pm.
+A: For sunset, the west-facing cliffs around Bingin and Uluwatu. For dinner you can linger over, choose a restaurant with a bar to move to after, such as PESO in Bingin, a tapas courtyard open daily from 5pm with a cocktail lounge upstairs from Thursday to Sunday.
 Q: What time is sunset in Uluwatu?
 A: Roughly between 6pm and 6.45pm, depending on the time of year. Be in your spot by 5.30pm.
 Q: Do I need to book a romantic dinner in Uluwatu?
@@ -73,4 +73,4 @@ A: From under IDR 500k for two at the beach warungs to IDR 1 to 2 million for di
 Q: Is there live music for date night in Uluwatu?
 A: PESO has a jazz night every Thursday from 6pm to 9pm, and live bands on Friday and Saturday nights.
 Q: Where can we go after dinner in Uluwatu that is not a beach club?
-A: A cocktail lounge or speakeasy. At PESO the Cocktail Lounge is upstairs from the courtyard and The Kitchen speakeasy is behind it, so you do not need to move venues.
+A: A cocktail lounge or speakeasy. At PESO the Cocktail Lounge is upstairs from the courtyard and The Kitchen speakeasy is behind it, open Thursday to Sunday, so you do not need to move venues.

@@ -13,7 +13,7 @@ category: Where to eat
 | If you want | Go to | Why |
 |---|---|---|
 | Sunset over the reef | Burnt at Ulu Cliffhouse | Cliffside, oceanfront, sunset terrace upstairs |
-| A long dinner that turns into drinks | PESO | Spanish tapas and the wood fire downstairs, cocktail lounge upstairs, open 5pm to late |
+| A long dinner that turns into drinks | PESO | Spanish tapas and the wood fire daily from 5pm, cocktail lounge upstairs Thursday to Sunday |
 | Italian with Mediterranean leanings | Artisan Bingin, Casa Asia | Pastas, pizzas and plates on Jl. Pantai Bingin |
 | Something casual after a surf | The Cashew Tree, Banana Lounge | Relaxed, all-day, easy with a group |
 | Barefoot and cheap | The warungs on Bingin Beach | Grilled fish at the bottom of the stairs |
@@ -28,7 +28,7 @@ Bingin is a village on the Bukit Peninsula in the south of Bali, between Padang 
 
 ### PESO
 
-A tapas courtyard and cocktail lounge in Bingin, Uluwatu, on Jl. Buana Sari. Downstairs is the courtyard: Spanish tapas, oysters, and fish and Wagyu from the wood fire. Upstairs is the Cocktail Lounge, and behind it a small speakeasy called The Kitchen. It opens daily at 5pm and runs late, which is the gap it fills in Bingin: somewhere to have dinner and stay for drinks without moving venues.
+A tapas courtyard and cocktail lounge in Bingin, Uluwatu, on Jl. Buana Sari. Downstairs is the courtyard: Spanish tapas, oysters, and fish and Wagyu from the wood fire. Upstairs is the Cocktail Lounge, and behind it a small speakeasy called The Kitchen. The courtyard opens daily at 5pm and the lounge and speakeasy open Thursday to Sunday, which is the gap it fills in Bingin: somewhere to have dinner and stay for drinks without moving venues.
 
 - **Order:** pan con tomate, patatas bravas, a wood-fired oyster, the coal-grilled half chicken
 - **Price:** tapas from IDR 55k, mains from the fire IDR 195k to 420k, plus tax and service
@@ -76,7 +76,7 @@ At the bottom of the Bingin stairs, the beach warungs grill fresh fish and serve
 Q: What is the best restaurant in Bingin?
 A: It depends on the night. For sunset, Burnt at Ulu Cliffhouse. For a long dinner that turns into cocktails, PESO on Jl. Buana Sari. For Italian, Artisan or Casa Asia. For the cheapest good meal, the warungs on Bingin Beach.
 Q: Where can I eat dinner late in Bingin?
-A: PESO is open daily from 5pm to late, with dinner in the courtyard and drinks upstairs in the Cocktail Lounge. Most casual spots in Bingin close by 10 or 11pm.
+A: PESO is open daily from 5pm to late for dinner in the courtyard, with drinks upstairs in the Cocktail Lounge from Thursday to Sunday. Most casual spots in Bingin close by 10 or 11pm.
 Q: Is Bingin part of Uluwatu?
 A: Yes. Bingin is a village on the Bukit Peninsula and is usually counted as part of the Uluwatu area, between Padang Padang and Dreamland.
 Q: Do I need to book restaurants in Bingin?
