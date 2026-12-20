@@ -23,7 +23,7 @@ Three posts a week (Monday, Wednesday, Friday). Take the first topic below that 
 
 1. [x] where to eat in Bingin, `where-to-eat-bingin` (20 Dec 2026)
 2. [x] date night Uluwatu, `date-night-uluwatu` (20 Dec 2026)
-3. [ ] things to do in Uluwatu at night, `uluwatu-at-night` (night-by-night table; only verified nights)
+3. [x] things to do in Uluwatu at night, `uluwatu-at-night` (21 Dec 2026)
 4. [ ] best restaurants in Uluwatu, `best-restaurants-uluwatu` (by occasion: sunset, date, groups, late)
 5. [ ] tapas in Uluwatu / Spanish restaurant Bali, `tapas-uluwatu`
 6. [ ] happy hour Uluwatu, `happy-hour-uluwatu`
