@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Venue hire enquiries · PESO</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0a08;color:#f4ecdf;font:300 15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:1.4rem clamp(1rem,4vw,2.5rem) 4rem}
+h1{font:400 1.5rem/1.2 Lora,Georgia,serif;margin-bottom:.3rem}
+.sub{color:#b9ad9b;font-size:.85rem;margin-bottom:1.2rem}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.2rem}
+.bar button,.bar select{background:#14110d;color:#f4ecdf;border:1px solid rgba(244,236,223,.25);border-radius:999px;padding:.5rem .9rem;font:inherit;font-size:.8rem;cursor:pointer}
+.bar button.on{background:#c69a4e;color:#0c0a08;border-color:#c69a4e}
+.card{background:#14110d;border:1px solid rgba(198,154,78,.2);border-radius:6px;padding:1rem 1.1rem;margin-bottom:.8rem}
+.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.top b{font:400 1.1rem Lora,Georgia,serif}
+.when{color:#b9ad9b;font-size:.78rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}
+.tags span{font-size:.72rem;border:1px solid rgba(224,182,102,.4);color:#e0b666;border-radius:999px;padding:.2rem .6rem}
+.row{font-size:.86rem;margin:.2rem 0}
+.row a{color:#e0b666}
+.notes{color:#d8cfc0;font-size:.85rem;white-space:pre-wrap;margin-top:.5rem;border-left:2px solid rgba(198,154,78,.4);padding-left:.7rem}
+.act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+.act select{background:#0c0a08;color:#f4ecdf;border:1px solid rgba(244,236,223,.25);border-radius:4px;padding:.4rem .5rem;font:inherit;font-size:.8rem}
+.act a{font-size:.78rem;color:#0c0a08;background:#c69a4e;border-radius:999px;padding:.45rem .9rem;text-decoration:none}
+.st-new{color:#e8a08a}.st-booked{color:#9fd39a}
+.empty,.err{color:#b9ad9b;padding:2rem 0}
+.err{color:#e8a08a}
+</style>
+</head>
+<body>
+<h1>Venue hire enquiries</h1>
+<p class="sub">From pesobali.com/venue-hire. Newest first. Refreshes every minute.</p>
+<div class="bar" id="bar">
+  <button data-f="all" class="on">All</button><button data-f="new">New</button><button data-f="replied">Replied</button><button data-f="quoted">Quoted</button><button data-f="booked">Booked</button><button data-f="lost">Lost</button>
+  <button id="csv">Download CSV</button>
+</div>
+<div id="list"><p class="empty">Loading…</p></div>
+
+<script>
+(function(){
+  var KEYNAME='peso_door_key', key='', rows=[], filt='all';
+  try{var h=new URLSearchParams(location.hash.slice(1)).get('k');if(h){localStorage.setItem(KEYNAME,h);history.replaceState(null,'',location.pathname);} key=localStorage.getItem(KEYNAME)||'';}catch(e){}
+  var L=document.getElementById('list');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function api(path,opt){opt=opt||{};opt.headers=Object.assign({'X-Door-Key':key,'Content-Type':'application/json'},opt.headers||{});return fetch(path,opt).then(function(r){if(r.status===401)throw 'auth';return r.json();});}
+  function nice(d){if(!d)return 'No date yet';var x=new Date(d+'T00:00:00Z');return x.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
+  function ago(ts){var t=new Date(ts.replace(' ','T')+'Z');return t.toLocaleString('en-AU',{timeZone:'Asia/Makassar',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
+  function wa(p){var d=String(p||'').replace(/[^\d+]/g,'');if(d[0]==='+')d=d.slice(1);else if(d[0]==='0')d='62'+d.slice(1);else if(d[0]==='8')d='62'+d;return 'https://wa.me/'+d;}
+  function draw(){
+    var r=rows.filter(function(x){return filt==='all'||x.status===filt;});
+    if(!r.length){L.innerHTML='<p class="empty">No enquiries here yet.</p>';return;}
+    L.innerHTML=r.map(function(x){
+      var st=['new','replied','quoted','booked','lost'].map(function(s){return '<option'+(s===x.status?' selected':'')+'>'+s+'</option>';}).join('');
+      return '<div class="card"><div class="top"><b>'+esc(x.name)+(x.company?' &middot; '+esc(x.company):'')+'</b><span class="when">#'+x.id+' &middot; '+esc(ago(x.created_at))+' &middot; <span class="st-'+esc(x.status)+'">'+esc(x.status)+'</span></span></div>'+
+      '<div class="tags"><span>'+esc(x.space)+'</span><span>'+esc(x.event_type)+'</span><span>'+esc(nice(x.event_date))+'</span><span>'+esc(x.guests)+' guests</span><span>'+esc(x.format)+'</span>'+(x.budget?'<span>Budget: '+esc(x.budget)+'</span>':'')+'</div>'+
+      '<p class="row"><a href="mailto:'+esc(x.email)+'?subject=Your%20PESO%20venue%20hire%20enquiry">'+esc(x.email)+'</a> &middot; <a href="'+wa(x.phone)+'" target="_blank" rel="noopener">'+esc(x.phone)+'</a></p>'+
+      (x.notes?'<p class="notes">'+esc(x.notes)+'</p>':'')+
+      '<div class="act"><label>Status <select data-id="'+x.id+'">'+st+'</select></label><a href="'+wa(x.phone)+'" target="_blank" rel="noopener">WhatsApp</a></div></div>';
+    }).join('');
+  }
+  function load(){api('/api/door/enquiries').then(function(j){rows=j.enquiries||[];draw();}).catch(function(e){L.innerHTML='<p class="err">'+(e==='auth'||!key?'This link is not valid. Open it from the door link Kyle sent you.':'Could not load enquiries. Refresh to try again.')+'</p>';});}
+  document.getElementById('bar').addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(!b)return;filt=b.dataset.f;[].forEach.call(this.querySelectorAll('button[data-f]'),function(x){x.classList.toggle('on',x===b);});draw();});
+  L.addEventListener('change',function(e){var s=e.target.closest('select[data-id]');if(!s)return;api('/api/door/enquiry-status',{method:'POST',body:JSON.stringify({id:s.dataset.id,status:s.value})}).then(function(){rows.forEach(function(x){if(String(x.id)===s.dataset.id)x.status=s.value;});draw();});});
+  document.getElementById('csv').addEventListener('click',function(){
+    var cols=['id','created_at','status','space','event_type','event_date','guests','format','budget','name','company','email','phone','notes'];
+    var q=function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+    var csv=[cols.join(',')].concat(rows.map(function(r){return cols.map(function(c){return q(r[c]);}).join(',');})).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='peso-venue-hire-enquiries.csv';a.click();
+  });
+  if(!key){L.innerHTML='<p class="err">This link is not valid. Open it from the door link Kyle sent you.</p>';return;}
+  load(); setInterval(load,60000);
+})();
+</script>
+</body>
+</html>

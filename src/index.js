@@ -1,5 +1,7 @@
 // PESO site worker: static assets + guestlist API.
 // Public:  POST /api/guestlist            (form submissions)
+//          POST /api/enquiry              (venue hire enquiries)
+// Team:    GET  /api/door/enquiries, POST /api/door/enquiry-status (door key)
 // Door:    GET  /api/door/list?night=     (needs X-Door-Key)
 //          POST /api/door/checkin         (needs X-Door-Key)
 //          GET  /api/door/tally?from=&to= (needs X-Door-Key)
@@ -202,6 +204,43 @@ async function video(request, env) {
   return new Response(request.method === 'HEAD' ? null : buf.slice(start, end + 1), { status: 206, headers: h });
 }
 
+// Venue hire enquiries (public form on /venue-hire), read back on /enquiries with the door key.
+const SPACES = ['The whole venue', 'The Courtyard', 'PESO Rooftop', 'The Cocktail Lounge', 'The Kitchen', 'Bespoke'];
+async function enquiry(request, env) {
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
+  if (b.website) return json({ ok: true }); // honeypot
+  const space = SPACES.find((x) => x === b.space);
+  const name = clean(b.name, 80);
+  const email = clean(b.email, 120).toLowerCase();
+  const phone = clean(b.phone, 30);
+  const date = clean(b.date, 10);
+  const guests = Math.max(0, Math.min(2000, parseInt(b.guests, 10) || 0));
+  if (!space) return json({ ok: false, error: 'space' }, 400);
+  if (name.length < 2) return json({ ok: false, error: 'name' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: 'email' }, 400);
+  if (phone.replace(/\D/g, '').length < 8) return json({ ok: false, error: 'phone' }, 400);
+  if (date && (!isDate(date) || date < baliToday())) return json({ ok: false, error: 'date' }, 400);
+  if (!guests) return json({ ok: false, error: 'guests' }, 400);
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM enquiries WHERE ip=? AND created_at > datetime('now','-1 hour')").bind(ip).first();
+  if (recent && recent.n >= 10) return json({ ok: false, error: 'rate' }, 429);
+  const r = await env.DB.prepare('INSERT INTO enquiries (space, event_type, event_date, guests, format, budget, name, email, phone, company, notes, ip) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(space, clean(b.event_type, 60), date, guests, clean(b.format, 30), clean(b.budget, 60), name, email, phone, clean(b.company, 100), clean(b.notes, 1500), ip).run();
+  return json({ ok: true, id: r.meta && r.meta.last_row_id });
+}
+async function enquiryList(env) {
+  const r = await env.DB.prepare('SELECT id, created_at, space, event_type, event_date, guests, format, budget, name, email, phone, company, notes, status FROM enquiries ORDER BY id DESC LIMIT 500').all();
+  return json({ ok: true, enquiries: r.results || [] });
+}
+async function enquiryStatus(request, env) {
+  let b; try { b = await request.json(); } catch { return json({ ok: false }, 400); }
+  const st = ['new', 'replied', 'quoted', 'booked', 'lost'].find((x) => x === b.status);
+  if (!st || !b.id) return json({ ok: false }, 400);
+  await env.DB.prepare('UPDATE enquiries SET status=? WHERE id=?').bind(st, parseInt(b.id, 10)).run();
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -209,6 +248,7 @@ export default {
     if (p === '/breakfast' || p === '/breakfast/' || p === '/breakfast.html') return Response.redirect(url.origin + '/menu', 301);
     if (p.startsWith('/v/') && p.endsWith('.mp4') && (request.method === 'GET' || request.method === 'HEAD')) return video(request, env);
     if (p === '/api/guestlist' && request.method === 'POST') return signup(request, env);
+    if (p === '/api/enquiry' && request.method === 'POST') return enquiry(request, env);
     if (p.startsWith('/api/door/')) {
       if (!(await doorOK(request, env, url))) return json({ ok: false, error: 'unauthorised' }, 401);
       if (p === '/api/door/list' && request.method === 'GET') return list(env, url);
@@ -217,6 +257,8 @@ export default {
       if (p === '/api/door/remove' && request.method === 'POST') return doorRemove(request, env);
       if (p === '/api/door/tally' && request.method === 'GET') return tally(env, url);
       if (p === '/api/door/csv' && request.method === 'GET') return csv(env, url);
+      if (p === '/api/door/enquiries' && request.method === 'GET') return enquiryList(env);
+      if (p === '/api/door/enquiry-status' && request.method === 'POST') return enquiryStatus(request, env);
       return json({ ok: false }, 404);
     }
     if (p.startsWith('/api/')) return json({ ok: false }, 404);
