@@ -207,7 +207,7 @@ def card(p):
         p['slug'], p['image'], html.escape(p['image_alt'], quote=True), html.escape(p.get('category', 'Journal')), nice_date(p['date']), html.escape(p['title']), html.escape(p['description']))
 
 def build():
-    posts = [parse(f) for f in sorted(glob.glob(os.path.join(SRC, '*.md')))]
+    posts = [parse(f) for f in sorted(glob.glob(os.path.join(SRC, '*.md'))) if os.path.basename(f) != 'PLAN.md']
     today = datetime.date.today().isoformat()
     posts = [p for p in posts if p['date'] <= today or os.environ.get('JOURNAL_DRAFTS')]
     posts.sort(key=lambda p: p['date'], reverse=True)
