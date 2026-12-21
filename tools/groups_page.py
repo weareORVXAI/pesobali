@@ -15,11 +15,11 @@ SR = 'https://www.sevenrooms.com/explore/pesobali/reservations/create/search'
 URL = SITE + '/groups'
 TITLE = 'Group Dinner Bingin | Uluwatu Group Restaurant | PESO Bali Group Bookings'
 DESC = ('Group dinner in Bingin, Uluwatu for 8 to 20: sunset on PESO Rooftop, a long table from the wood fire in the courtyard, '
-        'then cocktails upstairs. One venue, one booking. Group feasts from IDR 350k per guest.')
+        'then cocktails upstairs. One venue, one booking. Group feasts from IDR 480k per guest.')
 
 FAQ = [
     ('How many people can you take for a group dinner?', 'Our group feasts are built for 8 to 20 guests. For more than 20, or to take over a whole floor, see venue hire or message us on WhatsApp.'),
-    ('How much is a group dinner at PESO?', 'The Classic Courtyard Feast is from IDR 350k per guest. The Full PESO Feast is priced for your group. Prices are plus 10% tax and 7% service.'),
+    ('How much is a group dinner at PESO?', 'The Classic Courtyard Feast is from IDR 480k per guest. The Full PESO Feast is priced for your group. Prices are plus 10% tax and 7% service.'),
     ('Which nights is the Cocktail Lounge open?', 'The courtyard is open every day from 5pm. The Cocktail Lounge and The Kitchen speakeasy upstairs are open Thursday to Sunday.'),
     ('Where is PESO?', 'Jl. Buana Sari, Pecatu, in Bingin, Uluwatu, next to 7AM Bakers. There is guest parking, and Grab and Gojek drop off at the door.'),
 ]
@@ -189,7 +189,7 @@ BODY = '''<main class="gp" id="groups">
   <p class="gp-lead">Pick a feast and we set the table, pace the courses and look after the group from the first round to the last.</p>
   <div class="gp-feasts">
     <article class="gp-feast"><div class="gp-feast__img" style="background-image:url('/feast-classic-courtyard.jpg')" role="img" aria-label="Shared tapas plates on a PESO table"></div>
-      <div class="gp-feast__b"><h3>Classic Courtyard Feast</h3><p class="gp-price">From IDR 350k per guest</p>
+      <div class="gp-feast__b"><h3>Classic Courtyard Feast</h3><p class="gp-price">From IDR 480k per guest</p>
       <p>The PESO favourites, served to share down the middle of the table.</p>
       <ul><li>To start<span>Sourdough, pan con tomate, warm olives</span></li><li>Tapas<span>Patatas bravas, arancini and the chef&rsquo;s picks of the day</span></li><li>From the fire<span>Coal-grilled chicken and wood-roasted plates, with sides</span></li></ul>
       <a class="gp-btn gp-btn--gold js-feast" data-feast="Classic Courtyard Feast" href="#plan">Choose this feast</a></div></article>
@@ -254,7 +254,7 @@ BODY = '''<main class="gp" id="groups">
 
 SCRIPT = '''<script id="grp-js">
 (function(){
-  var WA='__WA__', n=10, MIN=8, MAX=21, PP=350000;
+  var WA='__WA__', n=10, MIN=8, MAX=21, PP=480000;
   var $=function(id){return document.getElementById(id)};
   var out=$('gcOut'), date=$('gDate'), occ=$('gOcc'), feast=$('gFeast'), nm=$('gName'), tm=$('gTime');
   var t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset()); date.min=t.toISOString().slice(0,10);
@@ -275,7 +275,7 @@ SCRIPT = '''<script id="grp-js">
   function upd(){
     out.innerHTML=label()+'<small>guests</small>';
     var e=$('gEst');
-    if(feast.value==='Classic Courtyard Feast'){var g=Math.min(n,20);e.innerHTML='<strong>From IDR '+idr(g*PP)+(n>=MAX?'+':'')+'</strong>Classic Courtyard Feast for '+label()+' at IDR 350k per guest, plus tax and service.'+perk()+lounge();}
+    if(feast.value==='Classic Courtyard Feast'){var g=Math.min(n,20);e.innerHTML='<strong>From IDR '+idr(g*PP)+(n>=MAX?'+':'')+'</strong>Classic Courtyard Feast for '+label()+' at IDR 480k per guest, plus tax and service.'+perk()+lounge();}
     else{e.innerHTML='<strong>Priced for your group</strong>We will come back with a price for '+label()+' guests.'+perk()+lounge();}
     var m=msg(); $('gPrev').textContent=m;
     var href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
