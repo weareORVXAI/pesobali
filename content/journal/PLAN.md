@@ -27,7 +27,7 @@ Three posts a week (Monday, Wednesday, Friday). Take the first topic below that 
 4. [x] best restaurants in Uluwatu, `best-restaurants-uluwatu` (by occasion: sunset, date, groups, late) (23 Dec 2026)
 5. [x] tapas in Uluwatu / Spanish restaurant Bali, `tapas-uluwatu` (25 Dec 2026)
 6. [x] happy hour Uluwatu, `happy-hour-uluwatu` (28 Dec 2026)
-7. [ ] cocktail bars in Uluwatu, `cocktail-bars-uluwatu`
+7. [x] cocktail bars in Uluwatu, `cocktail-bars-uluwatu` (30 Dec 2026)
 8. [ ] speakeasy in Bali / Uluwatu, `speakeasy-uluwatu`
 9. [ ] live music and jazz in Uluwatu, `live-music-uluwatu`
 10. [ ] birthday dinner in Uluwatu, `birthday-dinner-uluwatu` (link /celebrations)
